@@ -6,7 +6,7 @@ import com.s8.api.annotations.S8Field;
 import com.s8.api.annotations.S8ObjectType;
 import com.s8.api.exceptions.S8IOException;
 import com.s8.api.flow.repository.objects.RepoS8Object;
-import com.s8.core.bohr.neodymium.object.NdRef;
+import com.s8.bohr.io.neodymium.object.NdRef;
 
 
 /**

@@ -4,15 +4,15 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 
 import com.s8.api.flow.repository.objects.RepoS8Object;
-import com.s8.core.bohr.neodymium.branch.NdBranch;
-import com.s8.core.bohr.neodymium.branch.NdGraph;
-import com.s8.core.bohr.neodymium.branch.endpoint.NdInbound;
-import com.s8.core.bohr.neodymium.branch.endpoint.NdOutbound;
-import com.s8.core.bohr.neodymium.codebase.NdCodebase;
+import com.s8.base.io.bytes.linked.LinkedByteInflow;
+import com.s8.base.io.bytes.linked.LinkedByteOutflow;
+import com.s8.bohr.io.neodymium.branch.NdBranch;
+import com.s8.bohr.io.neodymium.branch.NdGraph;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
+import com.s8.bohr.io.neodymium.codebase.NdCodebase;
+import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.core.bohr.neodymium.demos.repo2.MyBuilding;
-import com.s8.core.bohr.neodymium.exceptions.NdBuildException;
-import com.s8.core.io.bytes.linked.LinkedByteInflow;
-import com.s8.core.io.bytes.linked.LinkedByteOutflow;
 
 public class NdTest02 {
 	
