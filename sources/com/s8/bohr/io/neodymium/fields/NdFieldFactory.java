@@ -15,6 +15,7 @@ import com.s8.bohr.io.neodymium.fields.arrays.ShortArrayNdField;
 import com.s8.bohr.io.neodymium.fields.arrays.StringArrayNdField;
 import com.s8.bohr.io.neodymium.fields.collections.S8ObjectArrayNdField;
 import com.s8.bohr.io.neodymium.fields.collections.S8ObjectListNdField;
+import com.s8.bohr.io.neodymium.fields.collections.S8ObjectMapNdField;
 import com.s8.bohr.io.neodymium.fields.objects.EnumNdField;
 import com.s8.bohr.io.neodymium.fields.objects.InterfaceNdField;
 import com.s8.bohr.io.neodymium.fields.objects.S8ObjectNdField;
@@ -83,6 +84,7 @@ public class NdFieldFactory {
 
 			S8ObjectArrayNdField.PROTOTYPE,
 			S8ObjectListNdField.PROTOTYPE,
+			S8ObjectMapNdField.PROTOTYPE,
 			EnumNdField.PROTOTYPE,
 
 			// wildcard

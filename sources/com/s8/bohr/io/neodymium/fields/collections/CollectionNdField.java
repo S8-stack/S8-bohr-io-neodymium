@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.Writer;
 
 import com.s8.api.flow.repository.objects.RepoS8Object;
-import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
@@ -19,22 +18,12 @@ import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
  * 
  */
 public abstract class CollectionNdField extends NdField {
-
-	
-
-	public final static byte[] SEQUENCE = new byte[] {
-			(byte) BOHR_Types.ARRAY,
-			(byte) BOHR_Types.S8OBJECT
-	};
 	
 
 
 	public CollectionNdField(int ordinal, NdFieldProperties properties, NdHandler handler) {
 		super(ordinal, properties, handler);
 	}
-
-
-
 
 
 

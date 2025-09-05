@@ -17,7 +17,8 @@ import com.s8.api.flow.repository.objects.RepoS8Object;
  */
 @S8ObjectType(name = "my-floor", sub= {
 		MyCommercialFloor.class,
-		MyEmptyFloor.class
+		MyEmptyFloor.class,
+		MyPersonalFloor.class
 })
 public abstract class MyFloor extends RepoS8Object {
 
@@ -51,14 +52,16 @@ public abstract class MyFloor extends RepoS8Object {
 	
 
 	public static MyFloor create() {
-		MyFloor element = null;
-		if(Math.random()<0.3){
-			element = MyEmptyFloor.create();
+		double u = Math.random();
+		if(u < 0.1){
+			return MyEmptyFloor.create();
+		}
+		else if(u < 0.5){
+			return MyPersonalFloor.create();
 		}
 		else {
-			element = MyCommercialFloor.create();
+			return MyCommercialFloor.create();
 		}
-		return element;
 	}
 
 

@@ -1,4 +1,4 @@
-package com.s8.core.bohr.neodymium.demos;
+package com.s8.io.bohr.neodymium.tests;
 
 import java.io.IOException;
 import java.io.OutputStreamWriter;

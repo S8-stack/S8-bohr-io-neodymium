@@ -18,10 +18,7 @@ import com.s8.api.annotations.S8ObjectType;
 @S8ObjectType(name = "my-commercial-floor")
 public class MyCommercialFloor extends MyFloor {
 
-	
-	
-	
-	public  @S8Field(name = "elements") List<MyCommercialFloorElement> elements;
+	public @S8Field(name = "elements") List<MyCommercialFloorElement> elements;
 	
 	
 	public MyCommercialFloor() {

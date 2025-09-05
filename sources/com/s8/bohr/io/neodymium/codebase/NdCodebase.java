@@ -93,7 +93,7 @@ public class NdCodebase {
 	/**
 	 * Note that types length is not equal to nTypes
 	 */
-	NdType[] types;
+	NdType[] typesByCode;
  	
 	
 	/**
@@ -158,7 +158,7 @@ public class NdCodebase {
 	 * @return
 	 */
 	public NdType getTypeByCode(int code) {
-		return types[code];
+		return typesByCode[code];
 	}
 
 	/**

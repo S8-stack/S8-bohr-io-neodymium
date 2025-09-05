@@ -17,6 +17,7 @@ import com.s8.api.bytes.ByteInflow;
 import com.s8.api.bytes.ByteOutflow;
 import com.s8.api.bytes.MemoryFootprint;
 import com.s8.api.flow.repository.objects.RepoS8Object;
+import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
@@ -43,6 +44,10 @@ import com.s8.bohr.io.neodymium.type.GraphCrawler;
  */
 public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdField {
 
+	public final static byte[] SIGNATURE = new byte[] {
+			(byte) BOHR_Types.ARRAY,
+			(byte) BOHR_Types.S8OBJECT
+	};
 
 
 
@@ -426,7 +431,7 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 
 	@Override
 	public NdFieldParser createParser(ByteInflow inflow) throws IOException {
-		if(inflow.matches(SEQUENCE)) {
+		if(inflow.matches(SIGNATURE)) {
 			return new DefaultParser();
 		}
 		else {
@@ -505,7 +510,7 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 
 		@Override
 		public void publishFlowEncoding(ByteOutflow outflow) throws IOException {
-			outflow.putByteArray(SEQUENCE);
+			outflow.putByteArray(SIGNATURE);
 		}
 
 		@Override
