@@ -28,12 +28,18 @@ public class MyPersonalFloor extends MyFloor {
 	
 	@Override
 	public void init() {
-		int n = (int) (Math.random()*12) + 4;
-		elements = new HashMap<>(n);
-		for(int i=0; i<n; i++) {
-			String key = "key_" + i + "_" + ((int) (1e6*Math.random()));
-			elements.put(key, MyObject.create());
+		if(Math.random() < 0.5) {
+			int n = (int) (Math.random()*12) + 4;
+			elements = new HashMap<>(n);
+			for(int i=0; i<n; i++) {
+				String key = "key_" + i + "_" + ((int) (1e6*Math.random()));
+				elements.put(key, MyObject.create());
+			}	
 		}
+		else {
+			elements = null;
+		}
+		
 	}
 	
 

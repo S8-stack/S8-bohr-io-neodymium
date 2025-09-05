@@ -232,17 +232,19 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 	public void sweep(RepoS8Object object, GraphCrawler crawler) {
 		try {
 			@SuppressWarnings("unchecked")
-			Map<String, T> list = (Map<String, T>) handler.get(object);
+			Map<String, T> map = (Map<String, T>) handler.get(object);
 
-			list.forEach((key, obj) -> {
-				if (obj != null) {
-					try {
-						crawler.accept(obj);
-					} catch (NdIOException e) {
-						e.printStackTrace();
+			if(map != null) {
+				map.forEach((key, obj) -> {
+					if (obj != null) {
+						try {
+							crawler.accept(obj);
+						} catch (NdIOException e) {
+							e.printStackTrace();
+						}
 					}
-				}
-			});
+				});	
+			}
 		} catch (IllegalArgumentException e) {
 			e.printStackTrace();
 		} catch (ClassCastException e) {
