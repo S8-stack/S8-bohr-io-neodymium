@@ -9,7 +9,8 @@ import com.s8.meta.modular.S8ModuleDescriptor;
 
 @S8ModuleDescriptor(def = S8BohrIoNeodymium.class)
 module com.s8.bohr.io.neodymium {
-	
+
+	exports com.s8.bohr.io.neodymium;
 	
 
 	/* <neodymium> */
