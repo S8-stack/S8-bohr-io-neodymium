@@ -47,7 +47,7 @@ public class MyPersonalFloor extends MyFloor {
 	@Override
 	protected void variate() {
 		if(elements != null) {
-			elements.forEach((key, obj) -> obj.variate());
+			elements.forEach((_, obj) -> obj.variate());
 		}
 	}
 	
