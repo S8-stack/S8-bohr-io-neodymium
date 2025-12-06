@@ -90,7 +90,7 @@ public class NdTypeComposer {
 		this.fieldComposers = new NdFieldComposer[fieldcount];
 
 		Indexer indexer = new Indexer();
-		type.fieldsByName.forEach((name, field) -> {
+		type.fieldsByName.forEach((_, field) -> {
 			int code = indexer.lastFieldCode++;
 			try {
 				fieldComposers[field.ordinal] = field.createComposer(code);

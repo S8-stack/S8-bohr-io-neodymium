@@ -446,9 +446,11 @@ public class NdTypeBuilder {
 		type.nVertexReferences = nVertexReferences;
 
 		// finalize build
-		fieldBuildersByName.forEach((name, builder) -> {
+		/*
+		fieldBuildersByName.forEach((_, _) -> {
 			//builder.build2(this);
 		});
+		*/
 
 
 		// retrieve nb fields

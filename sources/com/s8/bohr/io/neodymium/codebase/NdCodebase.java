@@ -189,7 +189,7 @@ public class NdCodebase {
 
 
 	public void DEBUG_print() {
-		typesBySerialName.forEach((name, type) -> type.DEBUG_print(""));
+		typesBySerialName.forEach((_, type) -> type.DEBUG_print(""));
 	}
 	
 	

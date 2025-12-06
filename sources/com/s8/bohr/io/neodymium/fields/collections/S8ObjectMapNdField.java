@@ -235,7 +235,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 			Map<String, T> map = (Map<String, T>) handler.get(object);
 
 			if(map != null) {
-				map.forEach((key, obj) -> {
+				map.forEach((_, obj) -> {
 					if (obj != null) {
 						try {
 							crawler.accept(obj);
@@ -422,7 +422,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 		if (iterable != null) {
 			@SuppressWarnings("unchecked")
 			Map<String, T> list = (Map<String, T>) iterable;
-			list.forEach((key, item) -> {
+			list.forEach((_, item) -> {
 				try {
 					consumer.consume(item);
 				} catch (IOException e) {

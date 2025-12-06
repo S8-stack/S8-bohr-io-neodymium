@@ -119,7 +119,7 @@ public class NdType {
 	 */
 	public void computeFootprint(RepoS8Object object, MemoryFootprint footprint) {
 		footprint.reportInstance();
-		fieldsByName.forEach((name, handler) -> {  
+		fieldsByName.forEach((_, handler) -> {  
 			try {
 				footprint.reportEntry();
 
@@ -224,7 +224,7 @@ public class NdType {
 	public void DEBUG_print(String indent) {
 		System.out.println(indent+"S8Object Type, name = "+getSerialName());
 		System.out.println(indent+" fields:{");
-		fieldsByName.forEach((name, field) -> { field.DEBUG_print(indent+"   "); });
+		fieldsByName.forEach((_, field) -> { field.DEBUG_print(indent+"   "); });
 		System.out.println(indent+" }\n");
 	}
 

@@ -19,7 +19,7 @@ public class PrintNdModule {
 		
 		writer.write("<shell:>\n");
 		
-		graph.vertices.forEach((index, vertex) -> {
+		graph.vertices.forEach((_, vertex) -> {
 			try {
 				NdType type = vertex.type;
 				RepoS8Object object = vertex.getObject();
