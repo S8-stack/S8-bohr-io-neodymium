@@ -23,9 +23,9 @@ import com.s8.api.flow.repository.objects.RepoS8Object;
 public abstract class MyCommercialFloorElement extends RepoS8Object {
 	
 
-	public @S8Field(name = "tag") String tag;
+	private @S8Field(name = "tag") String tag;
 	
-	public @S8Field(name = "x0") double x0;
+	private @S8Field(name = "x0") double x0;
 
 	public @S8Field(name = "x1") double x1;
 
