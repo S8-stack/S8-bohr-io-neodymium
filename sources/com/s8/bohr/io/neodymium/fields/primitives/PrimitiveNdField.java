@@ -4,10 +4,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Queue;
 
-import com.s8.api.annotations.S8Field;
-import com.s8.api.annotations.S8Getter;
-import com.s8.api.annotations.S8Setter;
-import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldBuilder;
 import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
@@ -15,6 +11,10 @@ import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
 import com.s8.bohr.io.neodymium.type.GraphCrawler;
+import com.s8.meta.api.annotations.S8Field;
+import com.s8.meta.api.annotations.S8Getter;
+import com.s8.meta.api.annotations.S8Setter;
+import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 /**
  * 

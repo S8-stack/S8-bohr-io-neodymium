@@ -19,7 +19,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.s8.api.bytes.ByteInflow;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neodymium.branch.NdGraphDelta;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
@@ -32,6 +31,7 @@ import com.s8.bohr.io.neodymium.object.RemoveNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.UpdateNdObjectDelta;
 import com.s8.bohr.io.neodymium.type.NdType;
 import com.s8.bohr.io.neodymium.type.NdTypeParser;
+import com.s8.meta.api.bytes.ByteInflow;
 
 
 /**

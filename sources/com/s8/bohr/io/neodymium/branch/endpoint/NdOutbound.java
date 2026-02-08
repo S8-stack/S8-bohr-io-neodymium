@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.s8.api.bytes.ByteOutflow;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neodymium.branch.NdGraphDelta;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
@@ -12,6 +11,7 @@ import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.type.NdType;
 import com.s8.bohr.io.neodymium.type.NdTypeComposer;
+import com.s8.meta.api.bytes.ByteOutflow;
 
 /**
  * 

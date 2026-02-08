@@ -3,9 +3,6 @@ package com.s8.bohr.io.neodymium.object;
 import java.io.IOException;
 import java.util.List;
 
-import com.s8.api.bytes.ByteOutflow;
-import com.s8.api.bytes.MemoryFootprint;
-import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neodymium.branch.NdGraph;
 import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
@@ -14,6 +11,9 @@ import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
 import com.s8.bohr.io.neodymium.type.BuildScope;
 import com.s8.bohr.io.neodymium.type.NdType;
 import com.s8.bohr.io.neodymium.type.NdTypeComposer;
+import com.s8.meta.api.bytes.ByteOutflow;
+import com.s8.meta.api.bytes.MemoryFootprint;
+import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 /**

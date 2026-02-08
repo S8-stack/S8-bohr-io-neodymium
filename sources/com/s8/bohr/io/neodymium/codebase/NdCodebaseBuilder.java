@@ -3,10 +3,10 @@ package com.s8.bohr.io.neodymium.codebase;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
-import com.s8.api.annotations.S8ObjectType;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdFieldFactory;
 import com.s8.bohr.io.neodymium.type.NdTypeBuilder;
+import com.s8.meta.api.annotations.S8ObjectType;
 
 /**
  *

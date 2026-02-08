@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 
-import com.s8.api.bytes.MemoryFootprint;
-import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
+import com.s8.meta.api.bytes.MemoryFootprint;
+import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 /**

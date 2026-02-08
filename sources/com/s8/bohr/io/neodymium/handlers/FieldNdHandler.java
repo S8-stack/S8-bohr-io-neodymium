@@ -3,10 +3,10 @@ package com.s8.bohr.io.neodymium.handlers;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-import com.s8.api.annotations.S8Field;
-import com.s8.api.annotations.S8ObjectType;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
+import com.s8.meta.api.annotations.S8Field;
+import com.s8.meta.api.annotations.S8ObjectType;
 
 
 /**

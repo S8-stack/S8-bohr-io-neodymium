@@ -6,10 +6,10 @@ import static com.s8.bohr.atom.protocol.BOHR_Keywords.SET_VALUE;
 
 import java.io.IOException;
 
-import com.s8.api.bytes.ByteInflow;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldParser;
+import com.s8.meta.api.bytes.ByteInflow;
 
 /**
  * 

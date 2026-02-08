@@ -9,16 +9,16 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import com.s8.api.annotations.S8Field;
-import com.s8.api.annotations.S8Getter;
-import com.s8.api.annotations.S8ObjectType;
-import com.s8.api.annotations.S8Setter;
-import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.io.neodymium.codebase.NdCodebaseBuilder;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldBuilder;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
+import com.s8.meta.api.annotations.S8Field;
+import com.s8.meta.api.annotations.S8Getter;
+import com.s8.meta.api.annotations.S8ObjectType;
+import com.s8.meta.api.annotations.S8Setter;
+import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 /**
  * 

@@ -3,7 +3,6 @@ package com.s8.bohr.io.neodymium.branch.operations;
 import java.io.IOException;
 import java.util.List;
 
-import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.branch.NdGraph;
 import com.s8.bohr.io.neodymium.branch.NdGraphDelta;
@@ -11,6 +10,7 @@ import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.object.ExposeNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.NdObjectDelta;
 import com.s8.bohr.io.neodymium.object.NdVertex;
+import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 /**
  * 

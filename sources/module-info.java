@@ -4,7 +4,7 @@
  */
 
 import com.s8.bohr.io.neodymium.S8BohrIoNeodymium;
-import com.s8.meta.modular.S8ModuleDescriptor;
+import com.s8.meta.env.modular.S8ModuleDescriptor;
 
 
 @S8ModuleDescriptor(def = S8BohrIoNeodymium.class)
@@ -49,7 +49,8 @@ module com.s8.bohr.io.neodymium {
 	
 	/* </neodymium> */
 
-	requires transitive com.s8.api;
+	requires transitive com.s8.meta.api;
+	requires transitive com.s8.meta.env;
 	
 	requires transitive com.s8.base.io.bytes;
 	requires transitive com.s8.base.io.json;
