@@ -1,8 +1,5 @@
 package com.s8.bohr.io.neodymium.codebase;
 
-import java.util.ArrayDeque;
-import java.util.Queue;
-
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdFieldFactory;
 import com.s8.bohr.io.neodymium.type.NdTypeBuilder;
@@ -30,14 +27,9 @@ public class NdCodebaseBuilder {
 	private NdCodebase codebase;
 
 
-	/**
-	 * 
-	 */
-	private Queue<NdTypeBuilder> queue;
-
 	
 	private boolean isFinished;
-	private boolean isBuildingInProgress;
+	
 
 	private boolean isVerbose;
 
@@ -53,13 +45,11 @@ public class NdCodebaseBuilder {
 		// factory
 		fieldFactory = new NdFieldFactory();
 		
-		// queue
-		queue = new ArrayDeque<NdTypeBuilder>();
 
 
 		this.isVerbose = isVerbose;
 		
-		isBuildingInProgress = false;
+		//isBuildingInProgress = false;
 	}
 
 
@@ -112,68 +102,15 @@ public class NdCodebaseBuilder {
 					throw new NdBuildException("Conflict for serial name: "+serialName+ ", for class : "+type.getName());
 				}
 				
-				queue.add(new NdTypeBuilder(type, typeAnnotation, isVerbose));
+				NdSweepBuilder blockBuilder = new NdSweepBuilder(codebase, fieldFactory, isVerbose);
+				blockBuilder.start(new NdTypeBuilder(type, typeAnnotation, isVerbose));
+				blockBuilder.build();
 			}
-			/*
-			else if(isVerbose) {
-				System.out.println("Type "+type+" has not been accepted because of lacking annotation");
-			}
-			*/
-		}
-		
-		if(!isBuildingInProgress) {
-			buildBuffered();
 		}
 	}
 	
 
-	public void pushRowType(Class<?> type) throws NdBuildException {
-		if(isFinished) {
-			throw new NdBuildException("codebase construction process is now terminated");
-		}
-		
-		/*
-		try {
-			upperLevel.pushRowType(type);
-		} 
-		catch (IOException e) {
-			new NdBuildException(e.getMessage(), type);
-		}
-		*/
-	}
 	
-	/**
-	 * 
-	 * @return
-	 * @throws LthSerialException
-	 * @throws LithTypeBuildException
-	 * @throws BohrTypeBuildingException
-	 */
-	private void buildBuffered() throws NdBuildException {
-
-		isBuildingInProgress = true;
-
-		int count = 0;
-		NdTypeBuilder typeBuilder;
-		while(!queue.isEmpty() && count<65536) {
-			typeBuilder = queue.poll();
-
-		
-			// check that not already built
-			if(!codebase.isTypeKnown(typeBuilder.getRawType())) {
-				
-				// type
-				boolean isBuildable = typeBuilder.process(this);
-
-				// register
-				if(isBuildable) { codebase.put(typeBuilder.build()); }
-			}
-
-			count++;
-		}
-		
-		isBuildingInProgress = false;
-	}
 	
 	
 	public NdCodebase build() throws NdBuildException {

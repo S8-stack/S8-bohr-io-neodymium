@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import com.s8.bohr.io.neodymium.codebase.NdCodebaseBuilder;
+import com.s8.bohr.io.neodymium.codebase.NdSweepBuilder;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldBuilder;
@@ -110,7 +110,7 @@ public class NdTypeBuilder {
 	 * @throws BkException
 	 * @throws Exception 
 	 */
-	public boolean process(NdCodebaseBuilder codebaseBuilder) throws NdBuildException {
+	public boolean process(NdSweepBuilder sweepBuilder) throws NdBuildException {
 
 		// check status
 		check();
@@ -124,7 +124,7 @@ public class NdTypeBuilder {
 		/* </constructor> */
 
 		// recursive extraction
-		crawl(baseType, codebaseBuilder);
+		crawl(baseType, sweepBuilder);
 		/* </fields> */
 
 		return isBuildable;
@@ -217,7 +217,7 @@ public class NdTypeBuilder {
 	 * @throws BohrTypeBuildingException 
 	 * @throws LthSerialException 
 	 */
-	public void crawl(Class<?> type, NdCodebaseBuilder codebaseBuilder) throws NdBuildException {
+	public void crawl(Class<?> type, NdSweepBuilder blockBuilder) throws NdBuildException {
 
 		/* <sub-types> */
 
@@ -225,7 +225,7 @@ public class NdTypeBuilder {
 		Class<?>[] subTypes = typeAnnotation.sub();
 		if(subTypes!=null) {
 			for(Class<?> subType : subTypes) {
-				codebaseBuilder.pushObjectType(subType);
+				blockBuilder.pushObjectType(subType);
 			}
 		}
 		/* </sub-types> */
@@ -237,7 +237,7 @@ public class NdTypeBuilder {
 		Class<?>[] nestedTypes = type.getNestMembers();
 		int nNestedTypes = nestedTypes.length;
 		for(int i=1; i<nNestedTypes; i++) {
-			codebaseBuilder.pushObjectType(nestedTypes[i]);
+			blockBuilder.pushObjectType(nestedTypes[i]);
 		}
 		/* </nested-types> */
 
@@ -249,10 +249,10 @@ public class NdTypeBuilder {
 		if(superType!=null && superType.isAnnotationPresent(S8ObjectType.class)) {
 
 			// append superclass to type to be built and added to the Mapping
-			codebaseBuilder.pushObjectType(superType);
+			blockBuilder.pushObjectType(superType);
 
 			// perform extract on supertype
-			crawl(superType, codebaseBuilder);
+			crawl(superType, blockBuilder);
 		}
 
 		// search trough all declared field at this level
@@ -260,7 +260,7 @@ public class NdTypeBuilder {
 			/* <fields> */
 			Field[] declaredFields = type.getDeclaredFields();
 			if(declaredFields!=null) {
-				for(Field field : declaredFields) { onField(codebaseBuilder, field); }	
+				for(Field field : declaredFields) { onField(blockBuilder, field); }	
 			}
 			/* </fields> */
 
@@ -269,7 +269,7 @@ public class NdTypeBuilder {
 			/* <methods> */
 			Method[] declaredMethods = type.getDeclaredMethods();
 			if(declaredMethods!=null) {
-				for(Method method : declaredMethods) { onMethod(codebaseBuilder, method); }
+				for(Method method : declaredMethods) { onMethod(blockBuilder, method); }
 			}
 			/* </methods> */	
 		}
@@ -337,7 +337,7 @@ public class NdTypeBuilder {
 	 * @throws LthSerialException 
 	 * @throws BkException
 	 */
-	private void onField(NdCodebaseBuilder codebaseBuilder, Field field) throws NdBuildException {
+	private void onField(NdSweepBuilder sweepBuilder, Field field) throws NdBuildException {
 
 		S8Field fieldAnnotation = field.getAnnotation(S8Field.class);
 		if(fieldAnnotation!=null) {
@@ -356,9 +356,9 @@ public class NdTypeBuilder {
 			}
 			// create new field
 			else {
-				fieldBuilder = codebaseBuilder.getFieldFactory().captureField(field);
+				fieldBuilder = sweepBuilder.getFieldFactory().captureField(field);
 				NdFieldProperties props = fieldBuilder.properties;
-				for(Class<?> embeddedType : props.embeddedTypes) { codebaseBuilder.pushObjectType(embeddedType);	}
+				for(Class<?> embeddedType : props.embeddedTypes) { sweepBuilder.pushObjectType(embeddedType);	}
 				
 
 				// apply filter before appending fields
@@ -373,7 +373,7 @@ public class NdTypeBuilder {
 
 
 
-	public void onMethod(NdCodebaseBuilder codebaseBuilder, Method method) throws NdBuildException {
+	public void onMethod(NdSweepBuilder blockBuilder, Method method) throws NdBuildException {
 
 		boolean hasBeenCaptured = false;
 
@@ -386,14 +386,14 @@ public class NdTypeBuilder {
 				fieldBuilder.attachGetMethod(method);
 			}
 			else { // create
-				fieldBuilder = codebaseBuilder.getFieldFactory().captureGetter(method);
+				fieldBuilder = blockBuilder.getFieldFactory().captureGetter(method);
 
 				// add fields
 				fieldBuildersByName.put(name, fieldBuilder);	
 
 				// further crawl...
 				NdFieldProperties props = fieldBuilder.properties;
-				for(Class<?> embeddedType : props.embeddedTypes) { codebaseBuilder.pushObjectType(embeddedType);	}
+				for(Class<?> embeddedType : props.embeddedTypes) { blockBuilder.pushObjectType(embeddedType);	}
 				
 			}
 			hasBeenCaptured = true;
@@ -409,11 +409,11 @@ public class NdTypeBuilder {
 			}
 			else {
 
-				fieldBuilder = codebaseBuilder.getFieldFactory().captureSetter(method);
+				fieldBuilder = blockBuilder.getFieldFactory().captureSetter(method);
 				NdFieldProperties props = fieldBuilder.properties;
 				// add fields
 				fieldBuildersByName.put(name, fieldBuilder);
-				for(Class<?> embeddedType : props.embeddedTypes) { codebaseBuilder.pushObjectType(embeddedType);	}
+				for(Class<?> embeddedType : props.embeddedTypes) { blockBuilder.pushObjectType(embeddedType);	}
 				
 
 			}
