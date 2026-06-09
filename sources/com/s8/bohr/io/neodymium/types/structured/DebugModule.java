@@ -1,4 +1,4 @@
-package com.s8.bohr.io.neodymium.type;
+package com.s8.bohr.io.neodymium.types.structured;
 
 import java.io.IOException;
 import java.io.Writer;

@@ -16,8 +16,8 @@ import com.s8.bohr.io.neodymium.NdConstants;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.object.NdVertex;
-import com.s8.bohr.io.neodymium.type.GraphCrawler;
-import com.s8.bohr.io.neodymium.type.NdObjectType;
+import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
@@ -82,7 +82,7 @@ public class MappingModule {
 				if(!spin(object)) {
 					
 					/* retrieve type */
-					NdObjectType type = codebase.getType(object);
+					NdObjectType type = codebase.objects.getType(object);
 					
 					if(type == null) {
 						throw new NdIOException("Cannot find type of: "+object.getClass().getName());

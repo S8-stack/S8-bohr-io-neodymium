@@ -25,8 +25,8 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
-import com.s8.bohr.io.neodymium.type.BuildScope;
-import com.s8.bohr.io.neodymium.type.GraphCrawler;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.meta.api.annotations.S8Field;
 import com.s8.meta.api.annotations.S8Getter;
 import com.s8.meta.api.annotations.S8Setter;
@@ -65,7 +65,8 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 					Class<?> typeArgument = getParameterTypeClass(parameterType);
 
 					if (RepoS8Object.class.isAssignableFrom(typeArgument)) {
-						NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.FIELD, typeArgument);
+						NdFieldProperties properties = 
+								NdFieldProperties.ofCollection(this, NdHandlerType.FIELD, Map.class, typeArgument);
 						properties.setFieldAnnotation(annotation);
 						return properties;
 					} else {
@@ -91,8 +92,8 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 					Class<?> typeArgument = getParameterTypeClass(parameterType);
 
 					if (RepoS8Object.class.isAssignableFrom(typeArgument)) {
-						NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR,
-								typeArgument);
+						NdFieldProperties properties = 
+								NdFieldProperties.ofCollection(this, NdHandlerType.GETTER_SETTER_PAIR, Map.class, typeArgument);
 						properties.setSetterAnnotation(annotation);
 						return properties;
 					} else {
@@ -117,8 +118,8 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 					Class<?> typeArgument = getParameterTypeClass(parameterType);
 
 					if (RepoS8Object.class.isAssignableFrom(typeArgument)) {
-						NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR,
-								typeArgument);
+						NdFieldProperties properties = 
+								NdFieldProperties.ofCollection(this, NdHandlerType.GETTER_SETTER_PAIR, Map.class, typeArgument);
 						properties.setGetterAnnotation(annotation);
 						return properties;
 					} else {
@@ -184,7 +185,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 
 	public S8ObjectMapNdField(int ordinal, NdFieldProperties properties, NdHandler handler) throws NdBuildException {
 		super(ordinal, properties, handler);
-		baseType = properties.embeddedTypes[0];
+		baseType = properties.embeddedObjectTypes[0];
 	}
 
 	/**

@@ -18,8 +18,8 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
-import com.s8.bohr.io.neodymium.type.BuildScope;
-import com.s8.bohr.io.neodymium.type.GraphCrawler;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.meta.api.annotations.S8Field;
 import com.s8.meta.api.annotations.S8Getter;
 import com.s8.meta.api.annotations.S8Setter;
@@ -49,7 +49,8 @@ public class EnumNdField extends NdField {
 			if(baseType.isEnum()) {
 				S8Field annotation = field.getAnnotation(S8Field.class);
 				if(annotation != null) {
-					NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.FIELD, baseType);
+					NdFieldProperties properties = 
+							NdFieldProperties.ofSimpleObjectField(this, NdHandlerType.FIELD, baseType);
 					properties.setFieldAnnotation(annotation);
 					return properties;	
 				}
@@ -66,7 +67,7 @@ public class EnumNdField extends NdField {
 			if(annotation != null) {
 				if(baseType.isEnum()) {
 					NdFieldProperties properties = 
-							new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
+							NdFieldProperties.ofSimpleObjectField(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
 					properties.setSetterAnnotation(annotation);
 					return properties;
 				}
@@ -86,7 +87,7 @@ public class EnumNdField extends NdField {
 			if(annotation != null) {
 				if(baseType.isEnum()) {
 					NdFieldProperties properties = 
-							new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
+							NdFieldProperties.ofSimpleObjectField(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
 					properties.setGetterAnnotation(annotation);
 					return properties;
 				}
@@ -141,7 +142,7 @@ public class EnumNdField extends NdField {
 	 */
 	public EnumNdField(int ordinal, NdFieldProperties properties, NdHandler handler) {
 		super(ordinal, properties, handler);
-		this.enumType = properties.getBaseType();
+		this.enumType = properties.baseObjectType;
 		this.values = enumType.getEnumConstants();
 	}
 

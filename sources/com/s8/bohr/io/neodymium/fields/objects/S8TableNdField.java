@@ -21,8 +21,8 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
-import com.s8.bohr.io.neodymium.type.BuildScope;
-import com.s8.bohr.io.neodymium.type.GraphCrawler;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.meta.api.annotations.S8Field;
 import com.s8.meta.api.annotations.S8Getter;
 import com.s8.meta.api.annotations.S8Setter;
@@ -57,7 +57,7 @@ public class S8TableNdField extends NdField {
 					ParameterizedType parameterizedType = (ParameterizedType) parameterType; 
 					Class<?> typeArgument = (Class<?>) parameterizedType.getActualTypeArguments()[0];
 
-					NdFieldProperties properties = new NdFieldProperties(this, 
+					NdFieldProperties properties = NdFieldProperties.ofSimpleObjectField(this, 
 							NdHandlerType.FIELD, typeArgument);
 					properties.setFieldAnnotation(annotation);
 					return properties;	
@@ -79,8 +79,8 @@ public class S8TableNdField extends NdField {
 					ParameterizedType parameterizedType = (ParameterizedType) parameterType; 
 					Class<?> typeArgument = (Class<?>) parameterizedType.getActualTypeArguments()[0];
 
-					NdFieldProperties properties = new NdFieldProperties(this, 
-							NdHandlerType.GETTER_SETTER_PAIR, typeArgument);
+					NdFieldProperties properties = 
+							NdFieldProperties.ofSimpleObjectField(this, NdHandlerType.GETTER_SETTER_PAIR, typeArgument);
 					properties.setSetterAnnotation(annotation);
 					return properties;
 				}
@@ -105,7 +105,7 @@ public class S8TableNdField extends NdField {
 					ParameterizedType parameterizedType = (ParameterizedType) parameterType; 
 					Class<?> typeArgument = (Class<?>) parameterizedType.getActualTypeArguments()[0];
 
-					NdFieldProperties properties = new NdFieldProperties(this, 
+					NdFieldProperties properties = NdFieldProperties.ofSimpleObjectField(this, 
 							NdHandlerType.GETTER_SETTER_PAIR, typeArgument);
 					properties.setGetterAnnotation(annotation);
 					return properties;

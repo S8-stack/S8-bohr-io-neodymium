@@ -1,4 +1,4 @@
-package com.s8.bohr.io.neodymium.type;
+package com.s8.bohr.io.neodymium.types.structured;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -14,6 +14,7 @@ import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldBuilder;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
+import com.s8.bohr.io.neodymium.types.NdTypeBuilder;
 import com.s8.meta.api.annotations.S8Field;
 import com.s8.meta.api.annotations.S8Getter;
 import com.s8.meta.api.annotations.S8ObjectType;
@@ -27,18 +28,7 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Object;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class NdObjectTypeBuilder {
-
-
-
-	private final Class<?> baseType;
-
-	private final boolean isVerbose;
-
-
-
-
-	private boolean isBuildable = false;
+public class NdObjectTypeBuilder extends NdTypeBuilder {
 
 
 	private Map<String, NdFieldBuilder> fieldBuildersByName;
@@ -47,9 +37,6 @@ public class NdObjectTypeBuilder {
 
 	private Constructor<?> constructor;
 
-
-
-	private String name;
 
 
 
@@ -66,12 +53,16 @@ public class NdObjectTypeBuilder {
 
 
 
+	/**
+	 * 
+	 * @param type
+	 * @param typeAnnotation
+	 * @param isVerbose
+	 */
 	public NdObjectTypeBuilder(Class<?> type, S8ObjectType typeAnnotation, boolean isVerbose) {
-		super();
-
-		this.baseType = type;
+		super(type, isVerbose);
+		
 		this.typeAnnotation = typeAnnotation;
-		this.isVerbose = isVerbose;
 	}
 
 
@@ -176,14 +167,14 @@ public class NdObjectTypeBuilder {
 			if(enclosingType!=null) {
 				S8ObjectType enclosingTypeAnnotation = enclosingType.getAnnotation(S8ObjectType.class);
 				if(enclosingTypeAnnotation!=null) {
-					name = typeAnnotation.name()+'@'+enclosingTypeAnnotation.name();
+					frozenName = typeAnnotation.name()+'@'+enclosingTypeAnnotation.name();
 				}
 				else {
-					name = typeAnnotation.name();
+					frozenName = typeAnnotation.name();
 				}
 			}
 			else {
-				name = typeAnnotation.name();
+				frozenName = typeAnnotation.name();
 			}
 			
 		}
@@ -358,7 +349,15 @@ public class NdObjectTypeBuilder {
 			else {
 				fieldBuilder = sweepBuilder.getFieldFactory().captureField(field);
 				NdFieldProperties props = fieldBuilder.properties;
-				for(Class<?> embeddedType : props.embeddedTypes) { sweepBuilder.pushObjectType(embeddedType);	}
+				
+				
+				if(props.baseSerialType != null) { sweepBuilder.pushSerialType(props.baseSerialType); }
+				
+				if(props.baseObjectType != null) { sweepBuilder.pushObjectType(props.baseObjectType); }
+				
+				if(props.embeddedObjectTypes != null) {
+					for(Class<?> embeddedType : props.embeddedObjectTypes) { sweepBuilder.pushObjectType(embeddedType);	}	
+				}
 				
 
 				// apply filter before appending fields
@@ -393,7 +392,7 @@ public class NdObjectTypeBuilder {
 
 				// further crawl...
 				NdFieldProperties props = fieldBuilder.properties;
-				for(Class<?> embeddedType : props.embeddedTypes) { blockBuilder.pushObjectType(embeddedType);	}
+				for(Class<?> embeddedType : props.embeddedObjectTypes) { blockBuilder.pushObjectType(embeddedType);	}
 				
 			}
 			hasBeenCaptured = true;
@@ -413,7 +412,7 @@ public class NdObjectTypeBuilder {
 				NdFieldProperties props = fieldBuilder.properties;
 				// add fields
 				fieldBuildersByName.put(name, fieldBuilder);
-				for(Class<?> embeddedType : props.embeddedTypes) { blockBuilder.pushObjectType(embeddedType);	}
+				for(Class<?> embeddedType : props.embeddedObjectTypes) { blockBuilder.pushObjectType(embeddedType);	}
 				
 
 			}
@@ -439,7 +438,7 @@ public class NdObjectTypeBuilder {
 		NdObjectType type = new NdObjectType(baseType);
 
 
-		type.name = name;
+		type.frozenName = frozenName;
 
 		type.constructor = constructor;
 

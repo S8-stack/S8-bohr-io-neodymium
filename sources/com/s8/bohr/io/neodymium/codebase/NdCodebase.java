@@ -1,13 +1,10 @@
 package com.s8.bohr.io.neodymium.codebase;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.BiConsumer;
 
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
-import com.s8.bohr.io.neodymium.type.NdObjectType;
+import com.s8.bohr.io.neodymium.types.serialized.NdSerialType;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
 
 /**
  * 
@@ -38,8 +35,6 @@ import com.s8.bohr.io.neodymium.type.NdObjectType;
  *
  */
 public class NdCodebase {
-	
-	
 	
 	
 	/**
@@ -81,13 +76,11 @@ public class NdCodebase {
 	
 	private boolean isVerbose;
 
-	/**
-	 * 
-	 */
-	Map<String, NdObjectType> objectTypesByFrozenName;
+
+	public final Group<NdSerialType<?>> serials;
 	
-	
-	Map<String, NdObjectType> objectTypesByRuntimeName;
+
+	public final Group<NdObjectType> objects;
 	
 	
 	/**
@@ -113,9 +106,9 @@ public class NdCodebase {
 		
 		this.isVerbose = isVerbose;
 		
-		objectTypesByFrozenName = new HashMap<>();
+		serials = new Group<NdSerialType<?>>(isVerbose);
 		
-		objectTypesByRuntimeName = new HashMap<>();
+		objects = new Group<NdObjectType>(isVerbose);
 		
 	}
 
@@ -125,32 +118,10 @@ public class NdCodebase {
 	}
 	
 	void put(NdObjectType type){
-		
-		
-		objectTypesByFrozenName.put(type.getSerialName(), type);
-		
-		objectTypesByRuntimeName.put(type.getBaseType().getName(), type);
+		objects.put(type);
 	}
 
 	
-	/**
-	 * (Persistency side)
-	 * @param name
-	 * @return
-	 */
-	public NdObjectType getTypeByFrozenName(String name) {
-		return objectTypesByFrozenName.get(name);
-	}
-	
-	
-	/**
-	 * (Runtime side)
-	 * @param name
-	 * @return
-	 */
-	public NdObjectType getTypeByRuntimeName(String name) {
-		return objectTypesByRuntimeName.get(name);
-	}
 	
 	/**
 	 * (Runtime side)
@@ -161,36 +132,6 @@ public class NdCodebase {
 		return objectTypesByCode[code];
 	}
 
-	/**
-	 * Traverse all types
-	 * (Compilation time only)
-	 * @param consumer
-	 */
-	public void forEachObjectType(BiConsumer<String, NdObjectType> consumer) {
-		objectTypesByFrozenName.forEach(consumer);
-	}
-	
-
-
-
-	public boolean isTypeKnown(Class<?> type) {
-		return objectTypesByRuntimeName.containsKey(type.getName());
-	}
-
-	/**
-	 * 
-	 * @param prototype
-	 * @return
-	 * @throws IOException 
-	 */
-	public NdObjectType getType(Object object) {
-		return objectTypesByRuntimeName.get(object.getClass().getName());
-	}
-
-
-	public void DEBUG_print() {
-		objectTypesByFrozenName.forEach((_, type) -> type.DEBUG_print(""));
-	}
 	
 	
 }

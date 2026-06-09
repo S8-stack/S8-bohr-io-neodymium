@@ -18,6 +18,21 @@ import com.s8.meta.api.exceptions.S8BuildException;
  * 
  */
 public class NdFieldProperties {
+	
+	
+	public static NdFieldProperties ofSimpleObjectField(NdFieldPrototype prototype, NdHandlerType handlerType, Class<?> objectType) {
+		return new NdFieldProperties(prototype, handlerType, null, objectType, null);
+	}
+	
+	public static NdFieldProperties ofSimpleSerialField(NdFieldPrototype prototype, NdHandlerType handlerType, Class<?> objectType) {
+		return new NdFieldProperties(prototype, handlerType, objectType, null, null);
+	}
+
+	
+
+	public static NdFieldProperties ofCollection(NdFieldPrototype prototype, NdHandlerType handlerType, Class<?> objectType, Class<?> embeddedObjectType) {
+		return new NdFieldProperties(prototype, handlerType, null, objectType, new Class<?>[] { embeddedObjectType });
+	}
 
 	
 	
@@ -46,12 +61,25 @@ public class NdFieldProperties {
 
 
 
+	/**
+	 * Main type of the field, of not generic
+	 * @return
+	 */
+	public final Class<?> baseSerialType;
+	
+	
+	/**
+	 * Main type of the field, of not generic
+	 * @return
+	 */
+	public final Class<?> baseObjectType;
+
 	
 	/**
 	 * Type of object in array, or in list, or key of map
 	 * @return
 	 */
-	public final Class<?>[] embeddedTypes;
+	public final Class<?>[] embeddedObjectTypes;
 
 	
 
@@ -63,46 +91,19 @@ public class NdFieldProperties {
 	 */
 	public NdFieldProperties(NdFieldPrototype prototype,
 			NdHandlerType handlerType,
-			Class<?> baseType) {
+			Class<?> baseSerialType,
+			Class<?> baseObjectType,
+			Class<?>[] embeddedObjectTypes) {
 		super();
 		this.prototype = prototype;
 		this.handlerType = handlerType;
 		
-		this.embeddedTypes = new Class<?>[] { baseType };
+		this.baseSerialType = baseSerialType;
+		this.baseObjectType = baseObjectType;
+		this.embeddedObjectTypes = embeddedObjectTypes;
 	}
 	
 	
-	
-	/**
-	 * 
-	 * @param mode
-	 */
-	public NdFieldProperties(NdFieldPrototype prototype,
-			NdHandlerType handlerType,
-			Class<?> baseType,
-			Class<?> componentType) {
-		super();
-		this.prototype = prototype;
-		this.handlerType = handlerType;
-		
-		this.embeddedTypes = new Class<?>[] { baseType, componentType };
-	}
-	
-	/**
-	 * 
-	 * @param mode
-	 */
-	public NdFieldProperties(NdFieldPrototype prototype,
-			NdHandlerType handlerType,
-			Class<?> baseType,
-			Class<?>[] embeddedTypes) {
-		super();
-		this.prototype = prototype;
-		this.handlerType = handlerType;
-		this.embeddedTypes = embeddedTypes;
-	}
-
-
 
 
 	/**
@@ -150,17 +151,24 @@ public class NdFieldProperties {
 		}
 		
 		
+		if(!isSameType(baseSerialType, right.baseSerialType)) {
+			throw new NdBuildException("<T1> type discrepancy: baseSerialType");
+		}
+		
+		if(!isSameType(baseObjectType, right.baseObjectType)) {
+			throw new NdBuildException("<T1> type discrepancy: baseObjectType");
+		}
+		
+		
 		/* compare parameter 1, if any */
-		int nTypes = embeddedTypes.length;
-		if(right.embeddedTypes.length != nTypes) {
+		int nTypes = embeddedObjectTypes.length;
+		if(right.embeddedObjectTypes.length != nTypes) {
 			throw new NdBuildException("<T1> type discrepancy: nb of param Types");
 		}
 		for(int i = 0; i < nTypes; i++) {
-			Class<?> leftParam = embeddedTypes[i];
-			Class<?> rightParam = right.embeddedTypes[i];
-			if((leftParam !=null && rightParam != null && !leftParam.equals(rightParam)) ||
-					(leftParam != null && rightParam == null) || 
-					(leftParam == null && rightParam != null)) {
+			Class<?> leftParam = embeddedObjectTypes[i];
+			Class<?> rightParam = right.embeddedObjectTypes[i];
+			if(!isSameType(leftParam, rightParam)) {
 				throw new NdBuildException("<T1> type discrepancy: "+leftParam+" <-> "+rightParam);
 			}	
 		}
@@ -185,6 +193,10 @@ public class NdFieldProperties {
 
 
 
+	private static boolean isSameType(Class<?> leftParam, Class<?> rightParam) {
+		return (leftParam !=null && rightParam != null && leftParam.equals(rightParam)) || 
+				(leftParam == null && rightParam == null);
+	}
 
 
 	/**
@@ -220,10 +232,5 @@ public class NdFieldProperties {
 		setName(annotation.name());
 	}
 
-
-
-	public Class<?> getBaseType() {
-		return embeddedTypes[0];
-	}
 
 }

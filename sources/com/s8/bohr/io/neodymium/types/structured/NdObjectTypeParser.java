@@ -1,4 +1,4 @@
-package com.s8.bohr.io.neodymium.type;
+package com.s8.bohr.io.neodymium.types.structured;
 
 import static com.s8.bohr.atom.protocol.BOHR_Keywords.CLOSE_NODE;
 import static com.s8.bohr.atom.protocol.BOHR_Keywords.DECLARE_FIELD;

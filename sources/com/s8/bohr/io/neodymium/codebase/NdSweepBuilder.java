@@ -5,8 +5,13 @@ import java.util.Queue;
 
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdFieldFactory;
-import com.s8.bohr.io.neodymium.type.NdObjectTypeBuilder;
+import com.s8.bohr.io.neodymium.types.NdTypeBuilder;
+import com.s8.bohr.io.neodymium.types.serialized.NdSerialType;
+import com.s8.bohr.io.neodymium.types.serialized.NdSerialTypeBuilder;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectTypeBuilder;
 import com.s8.meta.api.annotations.S8ObjectType;
+import com.s8.meta.api.annotations.S8SerialType;
 
 
 /**
@@ -31,7 +36,7 @@ public class NdSweepBuilder {
 	/**
 	 * 
 	 */
-	private Queue<NdObjectTypeBuilder> queue = new ArrayDeque<NdObjectTypeBuilder>();
+	private Queue<NdTypeBuilder> queue = new ArrayDeque<>();
 	
 	
 
@@ -57,8 +62,10 @@ public class NdSweepBuilder {
 	 */
 	public void pushObjectType(Class<?> type) throws NdBuildException {
 	
+		Group<NdObjectType> group = codebase.objects;
+		
 		// must not have already been added
-		if(!codebase.isTypeKnown(type)) {
+		if(!group.isTypeKnown(type)) {
 			
 			// retrieve typeAnnotation once and for all
 			S8ObjectType typeAnnotation = type.getAnnotation(S8ObjectType.class);
@@ -68,11 +75,42 @@ public class NdSweepBuilder {
 			if(typeAnnotation != null) {
 				
 				String serialName = typeAnnotation.name();
-				if(codebase.objectTypesByFrozenName.containsKey(serialName)) {
+				if(group.typesByFrozenName.containsKey(serialName)) {
 					throw new NdBuildException("Conflict for serial name: "+serialName+ ", for class : "+type.getName());
 				}
 				
 				queue.add(new NdObjectTypeBuilder(type, typeAnnotation, isVerbose));
+			}
+		}
+	}
+	
+	
+	/**
+	 * 
+	 * @param type
+	 * @throws LithTypeBuildException
+	 * @throws LthSerialException 
+	 */
+	public void pushSerialType(Class<?> type) throws NdBuildException {
+	
+		Group<NdSerialType<?>> group = codebase.serials;
+		
+		// must not have already been added
+		if(!group.isTypeKnown(type)) {
+			
+			// retrieve typeAnnotation once and for all
+			S8SerialType typeAnnotation = type.getAnnotation(S8SerialType.class);
+
+			
+			// must be annotated
+			if(typeAnnotation != null) {
+				
+				String serialName = typeAnnotation.name();
+				if(group.typesByFrozenName.containsKey(serialName)) {
+					throw new NdBuildException("Conflict for serial name: "+serialName+ ", for class : "+type.getName());
+				}
+				
+				queue.add(new NdSerialTypeBuilder<>(type, typeAnnotation, isVerbose));
 			}
 		}
 	}
@@ -91,20 +129,44 @@ public class NdSweepBuilder {
 
 
 		int count = 0;
-		NdObjectTypeBuilder typeBuilder;
+		NdTypeBuilder typeBuilder;
 		while(!queue.isEmpty() && count < MAX_DEPTH) {
 			typeBuilder = queue.poll();
 
 		
 			// check that not already built
-			if(!codebase.isTypeKnown(typeBuilder.getRawType())) {
+			switch(typeBuilder) {
+			
+			case NdObjectTypeBuilder objectTypeBuilder : {
 				
-				// type
-				boolean isBuildable = typeBuilder.process(this);
+				if(!codebase.objects.isTypeKnown(objectTypeBuilder.getRawType())) {
+					
+					// type
+					boolean isBuildable = objectTypeBuilder.process(this);
 
-				// register
-				if(isBuildable) { codebase.put(typeBuilder.build()); }
+					// register
+					if(isBuildable) { codebase.objects.put(objectTypeBuilder.build()); }
+				}
+				
+			} break;
+			
+			case NdSerialTypeBuilder<?> serialTypeBuilder : {
+				if(!codebase.serials.isTypeKnown(serialTypeBuilder.getRawType())) {
+					
+					// type
+					boolean isBuildable = serialTypeBuilder.process(this);
+
+					// register
+					if(isBuildable) { codebase.serials.put(serialTypeBuilder.build()); }
+				}
+				
+			} break;
+			
+			
+			default: throw new NdBuildException("Unsupported type : "+typeBuilder);
+			
 			}
+			
 
 			count++;
 		}

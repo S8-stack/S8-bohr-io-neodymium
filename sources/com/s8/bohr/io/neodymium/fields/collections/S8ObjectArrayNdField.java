@@ -18,8 +18,8 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
-import com.s8.bohr.io.neodymium.type.BuildScope;
-import com.s8.bohr.io.neodymium.type.GraphCrawler;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.meta.api.annotations.S8Field;
 import com.s8.meta.api.annotations.S8Getter;
 import com.s8.meta.api.annotations.S8Setter;
@@ -58,8 +58,8 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 				if(annotation != null) {
 					Class<?> componentType = baseType.getComponentType();
 					if(RepoS8Object.class.isAssignableFrom(componentType)) {
-						NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.FIELD, 
-								componentType);
+						NdFieldProperties properties = 
+								NdFieldProperties.ofCollection(this, NdHandlerType.FIELD, baseType, componentType);
 						properties.setFieldAnnotation(annotation);
 						return properties;
 					}
@@ -82,8 +82,8 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 				if(annotation != null) {
 					Class<?> componentType = baseType.getComponentType();
 					if(RepoS8Object.class.isAssignableFrom(componentType)) {
-						NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR, 
-								Array.class, componentType);
+						NdFieldProperties properties = 
+								NdFieldProperties.ofCollection(this, NdHandlerType.GETTER_SETTER_PAIR, Array.class, componentType);
 						properties.setSetterAnnotation(annotation);
 						return properties;
 					}
@@ -106,8 +106,8 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 				if(annotation != null) {
 					Class<?> componentType = baseType.getComponentType();
 					if(RepoS8Object.class.isAssignableFrom(componentType)) {
-						NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR, 
-								Array.class, componentType);
+						NdFieldProperties properties = 
+								NdFieldProperties.ofCollection(this, NdHandlerType.GETTER_SETTER_PAIR, Array.class, componentType);
 						properties.setGetterAnnotation(annotation);
 						return properties;
 					}
@@ -161,7 +161,7 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 	 */
 	public S8ObjectArrayNdField(int ordinal, NdFieldProperties properties, NdHandler handler) throws NdBuildException {
 		super(ordinal, properties, handler);
-		this.componentType = properties.embeddedTypes[0];
+		this.componentType = properties.embeddedObjectTypes[0];
 		if(componentType == null) {
 			throw new NdBuildException("Undefined component type");
 		}

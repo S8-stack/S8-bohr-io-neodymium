@@ -42,7 +42,10 @@ module com.s8.bohr.io.neodymium {
 	
 	exports com.s8.bohr.io.neodymium.repository;
 	
-	exports com.s8.bohr.io.neodymium.type;
+
+	exports com.s8.bohr.io.neodymium.types;
+	exports com.s8.bohr.io.neodymium.types.serialized;
+	exports com.s8.bohr.io.neodymium.types.structured;
 	
 	
 	exports com.s8.core.bohr.neodymium.demos.repo0;

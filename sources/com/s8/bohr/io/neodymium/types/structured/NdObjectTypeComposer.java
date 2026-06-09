@@ -1,4 +1,4 @@
-package com.s8.bohr.io.neodymium.type;
+package com.s8.bohr.io.neodymium.types.structured;
 
 import java.io.IOException;
 
@@ -127,7 +127,7 @@ public class NdObjectTypeComposer {
 			outflow.putUInt8(BOHR_Keywords.DECLARE_TYPE);
 
 			/* declare type */
-			outflow.putStringUTF8(type.getSerialName());
+			outflow.putStringUTF8(type.getFrozenName());
 
 			/* type code */
 			outflow.putUInt7x(typeCode);

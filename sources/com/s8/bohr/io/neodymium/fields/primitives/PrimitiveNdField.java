@@ -10,7 +10,7 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
-import com.s8.bohr.io.neodymium.type.GraphCrawler;
+import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.meta.api.annotations.S8Field;
 import com.s8.meta.api.annotations.S8Getter;
 import com.s8.meta.api.annotations.S8Setter;
@@ -52,8 +52,7 @@ public abstract class PrimitiveNdField extends NdField {
 				if(annotation != null) {
 					
 					// types
-					NdFieldProperties props = new NdFieldProperties(this, 
-							NdHandlerType.FIELD, fieldType);
+					NdFieldProperties props = NdFieldProperties.ofSimpleObjectField(this, NdHandlerType.FIELD, fieldType);
 					props.setFieldAnnotation(annotation);
 					return props;
 				}
@@ -76,7 +75,7 @@ public abstract class PrimitiveNdField extends NdField {
 				if(annotation != null) {
 					
 					// types
-					NdFieldProperties props = new NdFieldProperties(this, 
+					NdFieldProperties props = NdFieldProperties.ofSimpleObjectField(this, 
 							NdHandlerType.GETTER_SETTER_PAIR, 
 							fieldType);
 					props.setSetterAnnotation(annotation);
@@ -99,7 +98,7 @@ public abstract class PrimitiveNdField extends NdField {
 				if(annotation != null) {
 					
 					// types
-					NdFieldProperties props = new NdFieldProperties(this, 
+					NdFieldProperties props = NdFieldProperties.ofSimpleObjectField(this, 
 							NdHandlerType.GETTER_SETTER_PAIR, 
 							fieldType);
 					props.setGetterAnnotation(annotation);

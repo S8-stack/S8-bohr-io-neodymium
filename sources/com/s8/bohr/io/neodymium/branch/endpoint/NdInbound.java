@@ -29,8 +29,8 @@ import com.s8.bohr.io.neodymium.object.CreateNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.ExposeNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.RemoveNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.UpdateNdObjectDelta;
-import com.s8.bohr.io.neodymium.type.NdObjectType;
-import com.s8.bohr.io.neodymium.type.NdObjectTypeParser;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectTypeParser;
 import com.s8.meta.api.bytes.ByteInflow;
 
 
@@ -140,7 +140,7 @@ public class NdInbound {
 		}
 		
 		/* find corresponding type */
-		NdObjectType type = codebase.getTypeByFrozenName(typeName);
+		NdObjectType type = codebase.objects.getTypeByFrozenName(typeName);
 		if(type == null) {
 			throw new NdIOException("Failed to find type for name: "+typeName);
 		}

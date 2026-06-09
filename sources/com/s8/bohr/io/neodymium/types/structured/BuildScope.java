@@ -1,4 +1,4 @@
-package com.s8.bohr.io.neodymium.type;
+package com.s8.bohr.io.neodymium.types.structured;
 
 import java.util.ArrayList;
 import java.util.List;

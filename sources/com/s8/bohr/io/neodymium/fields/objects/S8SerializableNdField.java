@@ -20,8 +20,8 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
-import com.s8.bohr.io.neodymium.type.BuildScope;
-import com.s8.bohr.io.neodymium.type.GraphCrawler;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.meta.api.annotations.S8Field;
 import com.s8.meta.api.annotations.S8Getter;
 import com.s8.meta.api.annotations.S8Setter;
@@ -54,7 +54,8 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 			if(S8Serializable.class.isAssignableFrom(fieldType)){
 				S8Field annotation = field.getAnnotation(S8Field.class);
 				if(annotation != null) {
-					NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.FIELD, fieldType);
+					NdFieldProperties properties = 
+							NdFieldProperties.ofSimpleSerialField(this, NdHandlerType.FIELD, fieldType);
 					properties.setFieldAnnotation(annotation);
 					return properties;	
 				}
@@ -70,7 +71,8 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 			S8Setter annotation = method.getAnnotation(S8Setter.class);
 			if(annotation != null) {
 				if(S8Serializable.class.isAssignableFrom(baseType)) {
-					NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
+					NdFieldProperties properties = 
+							NdFieldProperties.ofSimpleSerialField(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
 					properties.setSetterAnnotation(annotation);
 					return properties;
 				}
@@ -89,7 +91,8 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 			S8Getter annotation = method.getAnnotation(S8Getter.class);
 			if(annotation != null) {
 				if(S8Serializable.class.isAssignableFrom(baseType)){
-					NdFieldProperties properties = new NdFieldProperties(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
+					NdFieldProperties properties = 
+							NdFieldProperties.ofSimpleSerialField(this, NdHandlerType.GETTER_SETTER_PAIR, baseType);
 					properties.setGetterAnnotation(annotation);
 					return properties;
 				}
@@ -143,7 +146,7 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 	 */
 	public S8SerializableNdField(int ordinal, NdFieldProperties properties, NdHandler handler) throws NdBuildException {
 		super(ordinal, properties, handler);
-		Class<?> baseType = properties.getBaseType();
+		Class<?> baseType = properties.baseSerialType;
 		try {
 			deserializer = S8SerialUtilities.getPrototype(baseType);
 		} 

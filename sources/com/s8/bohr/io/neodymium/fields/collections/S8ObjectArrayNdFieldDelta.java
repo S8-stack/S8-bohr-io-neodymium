@@ -5,7 +5,7 @@ import java.lang.reflect.Array;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
-import com.s8.bohr.io.neodymium.type.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 

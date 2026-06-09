@@ -10,7 +10,7 @@ import java.util.Map;
 import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.branch.NdGraph;
 import com.s8.bohr.io.neodymium.object.NdVertex;
-import com.s8.bohr.io.neodymium.type.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 

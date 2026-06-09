@@ -15,7 +15,7 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.fields.primitives.PrimitiveNdField;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
-import com.s8.bohr.io.neodymium.type.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
 import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;

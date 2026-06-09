@@ -84,7 +84,7 @@ public class NdTest02 {
 	private static void initialize(Class<?> rootClass, boolean isVerbose) throws NdBuildException {
 		codebase = NdCodebase.from(rootClass);
 		
-		if(isVerbose) { codebase.DEBUG_print();	}
+		if(isVerbose) { codebase.objects.DEBUG_print();	}
 		
 		writer = new OutputStreamWriter(System.out);
 	}

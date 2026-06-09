@@ -10,7 +10,7 @@ import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.branch.NdGraph;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.object.NdVertex;
-import com.s8.bohr.io.neodymium.type.NdObjectType;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 public class CompareNdModule {
@@ -38,7 +38,7 @@ public class CompareNdModule {
 				if(baseVertex == null) {
 					writer.append("Object replace a null: "+id+"\n");
 				}
-				else if(!baseVertex.type.getSerialName().equals(type.getSerialName())) {
+				else if(!baseVertex.type.getFrozenName().equals(type.getFrozenName())) {
 					writer.append("Object replacement: "+id+"\n");
 				}
 				else {

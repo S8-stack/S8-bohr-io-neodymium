@@ -2,7 +2,7 @@ package com.s8.bohr.io.neodymium.codebase;
 
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdFieldFactory;
-import com.s8.bohr.io.neodymium.type.NdObjectTypeBuilder;
+import com.s8.bohr.io.neodymium.types.structured.NdObjectTypeBuilder;
 import com.s8.meta.api.annotations.S8ObjectType;
 
 /**
@@ -88,7 +88,7 @@ public class NdCodebaseBuilder {
 		}
 		
 		// must not have already been added
-		if(!codebase.isTypeKnown(type)) {
+		if(!codebase.objects.isTypeKnown(type)) {
 			
 			// retrieve typeAnnotation once and for all
 			S8ObjectType typeAnnotation = type.getAnnotation(S8ObjectType.class);
@@ -97,9 +97,9 @@ public class NdCodebaseBuilder {
 			// must be annotated
 			if(typeAnnotation != null) {
 				
-				String serialName = typeAnnotation.name();
-				if(codebase.objectTypesByFrozenName.containsKey(serialName)) {
-					throw new NdBuildException("Conflict for serial name: "+serialName+ ", for class : "+type.getName());
+				String frozenName = typeAnnotation.name();
+				if(codebase.objects.typesByFrozenName.containsKey(frozenName)) {
+					throw new NdBuildException("Conflict for serial name: "+frozenName+ ", for class : "+type.getName());
 				}
 				
 				NdSweepBuilder blockBuilder = new NdSweepBuilder(codebase, fieldFactory, isVerbose);
@@ -117,7 +117,7 @@ public class NdCodebaseBuilder {
 		if(isFinished) {
 			throw new NdBuildException("codebase construction process is already terminated");
 		}
-		codebase.nTypes = codebase.objectTypesByRuntimeName.size();
+		codebase.nTypes = codebase.objects.typesByRuntimeName.size();
 		isFinished = true;
 		return codebase;
 	}

@@ -1,4 +1,4 @@
-package com.s8.bohr.io.neodymium.type;
+package com.s8.bohr.io.neodymium.types.structured;
 
 
 import java.io.IOException;
@@ -15,6 +15,7 @@ import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
+import com.s8.bohr.io.neodymium.types.NdType;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
@@ -26,13 +27,7 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Object;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class NdObjectType {
-
-
-	/**
-	 * 
-	 */
-	protected final Class<?> baseType;
+public class NdObjectType extends NdType {
 
 
 
@@ -42,14 +37,6 @@ public class NdObjectType {
 	Constructor<?> constructor;
 
 
-
-
-
-	/**
-	 * <p><b>/!\ WARNING </b></p>
-	 * code for serialization / deserialization
-	 */
-	String name;
 
 
 
@@ -80,8 +67,7 @@ public class NdObjectType {
 	
 
 	public NdObjectType(Class<?> baseType) {
-		super();
-		this.baseType = baseType;
+		super(baseType);
 
 		nVertexReferences = 0;
 
@@ -103,8 +89,8 @@ public class NdObjectType {
 		return baseType;
 	}
 
-	public String getSerialName() {
-		return name;
+	public String getFrozenName() {
+		return frozenName;
 	}
 
 	public String getRuntimeName() {
@@ -224,8 +210,9 @@ public class NdObjectType {
 	 * 
 	 * @param indent
 	 */
+	@Override
 	public void DEBUG_print(String indent) {
-		System.out.println(indent+"S8Object Type, name = "+getSerialName());
+		System.out.println(indent+"S8Object Type, name = "+getFrozenName());
 		System.out.println(indent+" fields:{");
 		fieldsByName.forEach((_, field) -> { field.DEBUG_print(indent+"   "); });
 		System.out.println(indent+" }\n");
@@ -258,7 +245,7 @@ public class NdObjectType {
 	
 	
 	public boolean equals(NdObjectType right) {
-		return getSerialName().equals(right.getSerialName());
+		return getFrozenName().equals(right.getFrozenName());
 	}
 	
 	public int getNumberOfVertexReferences() {
@@ -302,4 +289,9 @@ public class NdObjectType {
 		return deltas;
 	}
 
+
+
+
+	
+	
 }

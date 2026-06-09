@@ -13,7 +13,7 @@ import java.util.List;
 import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.object.NdObjectDelta;
-import com.s8.bohr.io.neodymium.type.BuildScope;
+import com.s8.bohr.io.neodymium.types.structured.BuildScope;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;
 
