@@ -11,6 +11,7 @@ import com.s8.meta.env.modular.S8ModuleDescriptor;
 module com.s8.bohr.io.neodymium {
 
 	
+	
 	provides com.s8.meta.api.flow.repository.objects.RepoS8VertexFactory with com.s8.bohr.io.neodymium.object.NdVertexFactory;
 	
 	

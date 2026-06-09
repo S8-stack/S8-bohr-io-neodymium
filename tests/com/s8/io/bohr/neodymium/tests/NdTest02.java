@@ -51,7 +51,7 @@ public class NdTest02 {
 		
 		
 		LinkedByteOutflow outflow = new LinkedByteOutflow(1024);
-		NdOutbound outbound = new NdOutbound(codebase);
+		NdOutbound outbound = new NdOutbound();
 		outbound.pushFrame(outflow, originBranch.getSequence());
 		
 		LinkedByteInflow inflow = new LinkedByteInflow(outflow.getHead());

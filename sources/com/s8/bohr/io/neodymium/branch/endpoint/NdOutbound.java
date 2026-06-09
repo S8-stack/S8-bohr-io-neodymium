@@ -1,16 +1,9 @@
 package com.s8.bohr.io.neodymium.branch.endpoint;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neodymium.branch.NdGraphDelta;
-import com.s8.bohr.io.neodymium.codebase.NdCodebase;
-import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
-import com.s8.bohr.io.neodymium.exceptions.NdIOException;
-import com.s8.bohr.io.neodymium.type.NdType;
-import com.s8.bohr.io.neodymium.type.NdTypeComposer;
 import com.s8.meta.api.bytes.ByteOutflow;
 
 /**
@@ -23,56 +16,22 @@ import com.s8.meta.api.bytes.ByteOutflow;
 public class NdOutbound {
 
 
-	private final NdCodebase codebase;
 
 	private long typeCode = 0;
 
-	/**
-	 * 
-	 */
-	private final Map<String, NdTypeComposer> composers;
 
-
-	public NdOutbound(NdCodebase codebase) {
+	public NdOutbound() {
 		super();
-		this.codebase = codebase;
-		this.composers = new HashMap<>();
 	}
 
 
 
 	/**
 	 * 
-	 * @param type
 	 * @return
-	 * @throws NdIOException
 	 */
-	public NdTypeComposer getComposer(Class<?> type) throws NdIOException {
-		String runtimeName = type.getName();
-		return getComposer(runtimeName);
-	}
-
-	/**
-	 * 
-	 * @param type
-	 * @return
-	 * @throws NdIOException
-	 */
-	public NdTypeComposer getComposer(String runtimeTypeName) throws NdIOException {
-		NdTypeComposer composer = composers.computeIfAbsent(runtimeTypeName, name -> {
-			NdType nType = codebase.getTypeByRuntimeName(name);
-			try {
-				return new NdTypeComposer(nType, ++typeCode);
-			} 
-			catch (NdBuildException e) {
-				e.printStackTrace();
-				return null;
-			}
-		});
-		if(composer != null) { return composer; }
-		else {
-			throw new NdIOException("failed to build composer");
-		}
+	public long createNewTypeCode() {
+		return ++typeCode;
 	}
 
 

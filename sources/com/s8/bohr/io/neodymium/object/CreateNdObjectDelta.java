@@ -44,11 +44,23 @@ public class CreateNdObjectDelta extends NdObjectDelta {
 
 	@Override
 	public void serialize(NdOutbound outbound, ByteOutflow outflow) throws IOException {
-
-		NdTypeComposer composer = outbound.getComposer(type.getRuntimeName());
 		
-		/*  advertise diff type: publish a create node */
-		composer.publish_CREATE_NODE(outflow, index);
+
+		NdTypeComposer composer = type.getComposer(outbound);
+		
+		/* add type declaration if necessary */
+		composer.publishType(outflow, index);
+		
+
+		outflow.putUInt8(BOHR_Keywords.CREATE_NODE);
+
+		/* type code */
+		outflow.putUInt7x(composer.typeCode);
+
+		/* define index */
+		outflow.putStringUTF8(index);
+		
+		
 
 		/* serialize field deltas */
 		// produce all diffs
