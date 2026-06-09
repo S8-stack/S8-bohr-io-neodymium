@@ -42,7 +42,7 @@ public class NdBaseTest {
 		LinkedByteOutflow outflow = new LinkedByteOutflow();
 
 		/* build outbound session */
-		NdOutbound outbound = new NdOutbound();
+		NdOutbound outbound = new NdOutbound(codebase);
 
 		/* push branch */
 		outbound.pushFrame(outflow, branch.getSequence());

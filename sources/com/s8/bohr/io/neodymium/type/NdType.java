@@ -12,8 +12,6 @@ import java.util.Map;
 import java.util.Queue;
 
 import com.s8.bohr.atom.S8ShellStructureException;
-import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
-import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
@@ -80,8 +78,6 @@ public class NdType {
 	int nVertexReferences;
 	
 	
-	private NdTypeComposer composer;
-
 
 	public NdType(Class<?> baseType) {
 		super();
@@ -190,15 +186,6 @@ public class NdType {
 	}
 	
 	
-	/**
-	 * 
-	 * @return
-	 * @throws NdBuildException
-	 */
-	public NdTypeComposer getComposer(NdOutbound outbound) throws NdIOException {
-		if(composer == null) { composer = new NdTypeComposer(this, outbound.createNewTypeCode()); }
-		return composer;
-	}
 
 
 	/**

@@ -80,10 +80,10 @@ public class NdTypeComposer {
 	 * @throws LithTypeBuildException 
 	 * @throws LthSerialException
 	 */
-	NdTypeComposer(NdType type, long code) throws NdIOException {
+	public NdTypeComposer(NdType type, long typeCode) throws NdBuildException {
 		super();
 		this.type = type;
-		this.typeCode = code;
+		this.typeCode = typeCode;
 
 		// compile
 		int fieldcount = type.fieldsByName.size();
@@ -91,16 +91,16 @@ public class NdTypeComposer {
 
 		Indexer indexer = new Indexer();
 		type.fieldsByName.forEach((_, field) -> {
-			int fieldCode = indexer.lastFieldCode++;
+			int code = indexer.lastFieldCode++;
 			try {
-				fieldComposers[field.ordinal] = field.createComposer(fieldCode);
+				fieldComposers[field.ordinal] = field.createComposer(code);
 			}
 			catch (NdIOException e) {
 				e.printStackTrace();
 			}	
 		});
 		if(indexer.lastFieldCode > 0xff) {
-			throw new NdIOException("Field index exceeds 0xFF", type.getBaseType());
+			throw new NdBuildException("Field index exceeds 0xFF", type.getBaseType());
 		}
 	}
 
@@ -119,7 +119,7 @@ public class NdTypeComposer {
 	 * @param isExposeUnpublished 
 	 * @throws IOException
 	 */
-	public void publishType(ByteOutflow outflow, String index) throws IOException {
+	public void publish_CREATE_NODE(ByteOutflow outflow, String index) throws IOException {
 		
 		/* add type declaration if necessary */
 		if(isTypeUnpublished) {
@@ -135,6 +135,13 @@ public class NdTypeComposer {
 			isTypeUnpublished = false;
 		}
 
+		outflow.putUInt8(BOHR_Keywords.CREATE_NODE);
+
+		/* type code */
+		outflow.putUInt7x(typeCode);
+
+		/* define index */
+		outflow.putStringUTF8(index);
 	}
 
 

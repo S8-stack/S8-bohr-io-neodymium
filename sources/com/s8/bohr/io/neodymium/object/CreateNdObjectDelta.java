@@ -44,23 +44,11 @@ public class CreateNdObjectDelta extends NdObjectDelta {
 
 	@Override
 	public void serialize(NdOutbound outbound, ByteOutflow outflow) throws IOException {
-		
 
-		NdTypeComposer composer = type.getComposer(outbound);
+		NdTypeComposer composer = outbound.getComposer(type.getRuntimeName());
 		
-		/* add type declaration if necessary */
-		composer.publishType(outflow, index);
-		
-
-		outflow.putUInt8(BOHR_Keywords.CREATE_NODE);
-
-		/* type code */
-		outflow.putUInt7x(composer.typeCode);
-
-		/* define index */
-		outflow.putStringUTF8(index);
-		
-		
+		/*  advertise diff type: publish a create node */
+		composer.publish_CREATE_NODE(outflow, index);
 
 		/* serialize field deltas */
 		// produce all diffs
@@ -88,15 +76,16 @@ public class CreateNdObjectDelta extends NdObjectDelta {
 
 		/* assign object id */
 		vertex.id = index;
-		
-		vertex.type = type;
 
+		/** assign type */
+		vertex.type = type;
+		
 		/* consume diff */
 		type.consumeDiff(object, deltas, scope);
 
-
-		/* store vertex */
+		/* this case happens when object creation does not come from I/O */
 		graph.vertices.put(index, vertex);
+		
 	}
 
 

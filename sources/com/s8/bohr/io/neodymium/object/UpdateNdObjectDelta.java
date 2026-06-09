@@ -54,7 +54,7 @@ public class UpdateNdObjectDelta extends NdObjectDelta {
 	public void serialize(NdOutbound outbound, ByteOutflow outflow) throws IOException {
 
 		
-		NdTypeComposer composer = type.getComposer(outbound);
+		NdTypeComposer composer = outbound.getComposer(type.getRuntimeName());
 		
 		/*  advertise diff type: publish a create node */
 
