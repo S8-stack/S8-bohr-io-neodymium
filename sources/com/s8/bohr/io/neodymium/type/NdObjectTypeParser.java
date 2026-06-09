@@ -41,13 +41,13 @@ import com.s8.meta.api.bytes.ByteInflow;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class NdTypeParser {
+public class NdObjectTypeParser {
 
 
 
 
 
-	public final NdType type;
+	public final NdObjectType type;
 
 
 	/**
@@ -66,7 +66,7 @@ public class NdTypeParser {
 	 * @throws LithTypeBuildException 
 	 * @throws LthSerialException
 	 */
-	public NdTypeParser(NdType type) {
+	public NdObjectTypeParser(NdObjectType type) {
 		super();
 		this.type = type;
 		this.fields = new NdFieldParser[type.getNumberOfFields()];
@@ -77,7 +77,7 @@ public class NdTypeParser {
 	 * 
 	 * @return
 	 */
-	public NdType getType() {
+	public NdObjectType getType() {
 		return type;
 	}
 

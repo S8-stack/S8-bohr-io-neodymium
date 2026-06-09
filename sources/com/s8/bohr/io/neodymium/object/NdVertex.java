@@ -10,7 +10,7 @@ import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
 import com.s8.bohr.io.neodymium.type.GraphCrawler;
-import com.s8.bohr.io.neodymium.type.NdType;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 import com.s8.meta.api.flow.repository.objects.RepoS8Vertex;
@@ -53,7 +53,7 @@ public class NdVertex extends RepoS8Vertex {
 	/**
 	 * 
 	 */
-	public NdType type;
+	public NdObjectType type;
 
 
 

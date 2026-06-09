@@ -9,8 +9,8 @@ import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
 import com.s8.bohr.io.neodymium.type.BuildScope;
-import com.s8.bohr.io.neodymium.type.NdType;
-import com.s8.bohr.io.neodymium.type.NdTypeComposer;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
+import com.s8.bohr.io.neodymium.type.NdObjectTypeComposer;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
@@ -28,11 +28,11 @@ public class CreateNdObjectDelta extends NdObjectDelta {
 	public List<NdFieldDelta> deltas;
 
 
-	public final NdType type;
+	public final NdObjectType type;
 
 	
 
-	public CreateNdObjectDelta(String index, NdType type, List<NdFieldDelta> deltas) {
+	public CreateNdObjectDelta(String index, NdObjectType type, List<NdFieldDelta> deltas) {
 		super(index);
 
 		this.type = type;
@@ -45,7 +45,7 @@ public class CreateNdObjectDelta extends NdObjectDelta {
 	@Override
 	public void serialize(NdOutbound outbound, ByteOutflow outflow) throws IOException {
 
-		NdTypeComposer composer = outbound.getComposer(type.getRuntimeName());
+		NdObjectTypeComposer composer = outbound.getComposer(type.getRuntimeName());
 		
 		/*  advertise diff type: publish a create node */
 		composer.publish_CREATE_NODE(outflow, index);

@@ -27,7 +27,7 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Object;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class NdTypeBuilder {
+public class NdObjectTypeBuilder {
 
 
 
@@ -66,7 +66,7 @@ public class NdTypeBuilder {
 
 
 
-	public NdTypeBuilder(Class<?> type, S8ObjectType typeAnnotation, boolean isVerbose) {
+	public NdObjectTypeBuilder(Class<?> type, S8ObjectType typeAnnotation, boolean isVerbose) {
 		super();
 
 		this.baseType = type;
@@ -429,14 +429,14 @@ public class NdTypeBuilder {
 	 * Post build
 	 * @throws NdBuildException 
 	 */
-	public NdType build() throws NdBuildException {
+	public NdObjectType build() throws NdBuildException {
 
 		if(!isBuildable) {
 			throw new NdBuildException("This type is not buildable");
 		}
 
 		// generate type
-		NdType type = new NdType(baseType);
+		NdObjectType type = new NdObjectType(baseType);
 
 
 		type.name = name;

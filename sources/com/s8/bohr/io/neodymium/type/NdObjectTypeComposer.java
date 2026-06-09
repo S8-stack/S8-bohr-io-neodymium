@@ -38,11 +38,11 @@ import com.s8.meta.api.bytes.ByteOutflow;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  *
  */
-public class NdTypeComposer {
+public class NdObjectTypeComposer {
 
 
 
-	public final NdType type;
+	public final NdObjectType type;
 
 	/**
 	 * <h1>index</h1>
@@ -80,7 +80,7 @@ public class NdTypeComposer {
 	 * @throws LithTypeBuildException 
 	 * @throws LthSerialException
 	 */
-	public NdTypeComposer(NdType type, long typeCode) throws NdBuildException {
+	public NdObjectTypeComposer(NdObjectType type, long typeCode) throws NdBuildException {
 		super();
 		this.type = type;
 		this.typeCode = typeCode;

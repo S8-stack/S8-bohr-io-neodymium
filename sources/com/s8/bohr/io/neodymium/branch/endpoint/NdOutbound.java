@@ -9,8 +9,8 @@ import com.s8.bohr.io.neodymium.branch.NdGraphDelta;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
-import com.s8.bohr.io.neodymium.type.NdType;
-import com.s8.bohr.io.neodymium.type.NdTypeComposer;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
+import com.s8.bohr.io.neodymium.type.NdObjectTypeComposer;
 import com.s8.meta.api.bytes.ByteOutflow;
 
 /**
@@ -30,7 +30,7 @@ public class NdOutbound {
 	/**
 	 * 
 	 */
-	private final Map<String, NdTypeComposer> composers;
+	private final Map<String, NdObjectTypeComposer> composers;
 
 
 	public NdOutbound(NdCodebase codebase) {
@@ -47,7 +47,7 @@ public class NdOutbound {
 	 * @return
 	 * @throws NdIOException
 	 */
-	public NdTypeComposer getComposer(Class<?> type) throws NdIOException {
+	public NdObjectTypeComposer getComposer(Class<?> type) throws NdIOException {
 		String runtimeName = type.getName();
 		return getComposer(runtimeName);
 	}
@@ -58,11 +58,11 @@ public class NdOutbound {
 	 * @return
 	 * @throws NdIOException
 	 */
-	public NdTypeComposer getComposer(String runtimeTypeName) throws NdIOException {
-		NdTypeComposer composer = composers.computeIfAbsent(runtimeTypeName, name -> {
-			NdType nType = codebase.getTypeByRuntimeName(name);
+	public NdObjectTypeComposer getComposer(String runtimeTypeName) throws NdIOException {
+		NdObjectTypeComposer composer = composers.computeIfAbsent(runtimeTypeName, name -> {
+			NdObjectType nType = codebase.getTypeByRuntimeName(name);
 			try {
-				return new NdTypeComposer(nType, ++typeCode);
+				return new NdObjectTypeComposer(nType, ++typeCode);
 			} 
 			catch (NdBuildException e) {
 				e.printStackTrace();

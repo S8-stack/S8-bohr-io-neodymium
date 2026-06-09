@@ -26,7 +26,7 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Object;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class NdType {
+public class NdObjectType {
 
 
 	/**
@@ -79,7 +79,7 @@ public class NdType {
 	
 	
 
-	public NdType(Class<?> baseType) {
+	public NdObjectType(Class<?> baseType) {
 		super();
 		this.baseType = baseType;
 
@@ -257,7 +257,7 @@ public class NdType {
 	}
 	
 	
-	public boolean equals(NdType right) {
+	public boolean equals(NdObjectType right) {
 		return getSerialName().equals(right.getSerialName());
 	}
 	

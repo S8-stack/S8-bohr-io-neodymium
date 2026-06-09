@@ -10,7 +10,7 @@ import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.branch.NdGraph;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.object.NdVertex;
-import com.s8.bohr.io.neodymium.type.NdType;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 public class CompareNdModule {
@@ -32,7 +32,7 @@ public class CompareNdModule {
 		
 		target.vertices.forEach((id, vertex) -> {
 			try {
-				NdType type = vertex.type;
+				NdObjectType type = vertex.type;
 				
 				NdVertex baseVertex = baseVertices.get(id);
 				if(baseVertex == null) {

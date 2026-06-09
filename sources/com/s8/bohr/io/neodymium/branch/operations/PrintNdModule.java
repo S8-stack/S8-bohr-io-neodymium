@@ -6,7 +6,7 @@ import java.io.Writer;
 import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.branch.NdGraph;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
-import com.s8.bohr.io.neodymium.type.NdType;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 public class PrintNdModule {
@@ -21,7 +21,7 @@ public class PrintNdModule {
 		
 		graph.vertices.forEach((_, vertex) -> {
 			try {
-				NdType type = vertex.type;
+				NdObjectType type = vertex.type;
 				RepoS8Object object = vertex.getObject();
 				type.print(object, writer);
 			} 

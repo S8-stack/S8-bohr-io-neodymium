@@ -26,14 +26,14 @@ public class DebugModule {
 	/**
 	 * 
 	 */
-	private final NdType type;
+	private final NdObjectType type;
 
 
 	/**
 	 * 
 	 * @param type
 	 */
-	public DebugModule(NdType type) {
+	public DebugModule(NdObjectType type) {
 		super();
 		this.type = type;
 	}

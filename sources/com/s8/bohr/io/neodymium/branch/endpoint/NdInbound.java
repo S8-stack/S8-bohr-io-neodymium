@@ -29,8 +29,8 @@ import com.s8.bohr.io.neodymium.object.CreateNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.ExposeNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.RemoveNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.UpdateNdObjectDelta;
-import com.s8.bohr.io.neodymium.type.NdType;
-import com.s8.bohr.io.neodymium.type.NdTypeParser;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
+import com.s8.bohr.io.neodymium.type.NdObjectTypeParser;
 import com.s8.meta.api.bytes.ByteInflow;
 
 
@@ -60,11 +60,11 @@ public class NdInbound {
 	/**
 	 * 
 	 */
-	private final Map<Long, NdTypeParser> mapByCode;
+	private final Map<Long, NdObjectTypeParser> mapByCode;
 
 
 
-	private final Map<String, NdTypeParser> mapByVertex = new HashMap<>();
+	private final Map<String, NdObjectTypeParser> mapByVertex = new HashMap<>();
 
 
 
@@ -79,7 +79,7 @@ public class NdInbound {
 	public NdInbound(NdCodebase codebase) {
 		super();
 		this.codebase = codebase;
-		mapByCode = new HashMap<Long, NdTypeParser>();
+		mapByCode = new HashMap<Long, NdObjectTypeParser>();
 	}
 
 
@@ -125,7 +125,7 @@ public class NdInbound {
 	 * @param inflow
 	 * @throws IOException
 	 */
-	public NdTypeParser onDeclareType(ByteInflow inflow) throws IOException {
+	public NdObjectTypeParser onDeclareType(ByteInflow inflow) throws IOException {
 
 		/* retrieve name of this newly declared type */
 		String typeName = inflow.getStringUTF8();
@@ -140,13 +140,13 @@ public class NdInbound {
 		}
 		
 		/* find corresponding type */
-		NdType type = codebase.getTypeBySerialName(typeName);
+		NdObjectType type = codebase.getTypeByFrozenName(typeName);
 		if(type == null) {
 			throw new NdIOException("Failed to find type for name: "+typeName);
 		}
 
 		/* create typeInflow*/
-		NdTypeParser typeParser = new NdTypeParser(type);
+		NdObjectTypeParser typeParser = new NdObjectTypeParser(type);
 
 		/* store this typeInflow for later use */
 		mapByCode.put(typeCode, typeParser);
@@ -162,8 +162,8 @@ public class NdInbound {
 	 * @return
 	 * @throws NdIOException
 	 */
-	public NdTypeParser getTypeParserByCode(long code) throws NdIOException {
-		NdTypeParser typeParser = mapByCode.get(code);
+	public NdObjectTypeParser getTypeParserByCode(long code) throws NdIOException {
+		NdObjectTypeParser typeParser = mapByCode.get(code);
 		if(typeParser == null) {
 			throw new NdIOException("Failed to find typeInflow for code: "+Long.toHexString(code));
 		}
@@ -217,7 +217,7 @@ public class NdInbound {
 
 	
 
-	public class N6ObjectListener implements NdTypeParser.DeltaListener {
+	public class N6ObjectListener implements NdObjectTypeParser.DeltaListener {
 
 		private List<NdFieldDelta> deltas;
 		
@@ -261,7 +261,7 @@ public class NdInbound {
 		
 		long typeCode = inflow.getUInt7x();
 		
-		NdTypeParser typeParser = getTypeParserByCode(typeCode);
+		NdObjectTypeParser typeParser = getTypeParserByCode(typeCode);
 		
 		String index = inflow.getStringUTF8();
 		
@@ -288,7 +288,7 @@ public class NdInbound {
 		String index = inflow.getStringUTF8();
 		
 		/* retrieve vertex */
-		NdTypeParser typeParser = mapByVertex.get(index);
+		NdObjectTypeParser typeParser = mapByVertex.get(index);
 		
 		if(typeParser == null) { throw new IOException("Out of context exception"); }
 

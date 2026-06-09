@@ -8,8 +8,8 @@ import com.s8.bohr.io.neodymium.branch.NdGraph;
 import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
 import com.s8.bohr.io.neodymium.type.BuildScope;
-import com.s8.bohr.io.neodymium.type.NdType;
-import com.s8.bohr.io.neodymium.type.NdTypeComposer;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
+import com.s8.bohr.io.neodymium.type.NdObjectTypeComposer;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.exceptions.S8IOException;
@@ -26,7 +26,7 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 public class UpdateNdObjectDelta extends NdObjectDelta {
 
 	
-	public final NdType type;
+	public final NdObjectType type;
 
 	public final List<NdFieldDelta> deltas;
 	
@@ -37,7 +37,7 @@ public class UpdateNdObjectDelta extends NdObjectDelta {
 	 * @param type
 	 * @param deltas
 	 */
-	public UpdateNdObjectDelta(String index, NdType type, List<NdFieldDelta> deltas) {
+	public UpdateNdObjectDelta(String index, NdObjectType type, List<NdFieldDelta> deltas) {
 		super(index);
 		
 
@@ -54,7 +54,7 @@ public class UpdateNdObjectDelta extends NdObjectDelta {
 	public void serialize(NdOutbound outbound, ByteOutflow outflow) throws IOException {
 
 		
-		NdTypeComposer composer = outbound.getComposer(type.getRuntimeName());
+		NdObjectTypeComposer composer = outbound.getComposer(type.getRuntimeName());
 		
 		/*  advertise diff type: publish a create node */
 
@@ -91,7 +91,7 @@ public class UpdateNdObjectDelta extends NdObjectDelta {
 			RepoS8Object object = vertex.object;
 			
 			// retrieve type
-			NdType type = vertex.type;
+			NdObjectType type = vertex.type;
 
 			// consume diff
 			type.consumeDiff(object, deltas, scope);	

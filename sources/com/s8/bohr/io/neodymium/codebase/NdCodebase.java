@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
-import com.s8.bohr.io.neodymium.type.NdType;
+import com.s8.bohr.io.neodymium.type.NdObjectType;
 
 /**
  * 
@@ -84,16 +84,16 @@ public class NdCodebase {
 	/**
 	 * 
 	 */
-	Map<String, NdType> typesBySerialName;
+	Map<String, NdObjectType> objectTypesByFrozenName;
 	
 	
-	Map<String, NdType> typesByRuntimeName;
+	Map<String, NdObjectType> objectTypesByRuntimeName;
 	
 	
 	/**
 	 * Note that types length is not equal to nTypes
 	 */
-	NdType[] typesByCode;
+	NdObjectType[] objectTypesByCode;
  	
 	
 	/**
@@ -113,9 +113,9 @@ public class NdCodebase {
 		
 		this.isVerbose = isVerbose;
 		
-		typesBySerialName = new HashMap<>();
+		objectTypesByFrozenName = new HashMap<>();
 		
-		typesByRuntimeName = new HashMap<>();
+		objectTypesByRuntimeName = new HashMap<>();
 		
 	}
 
@@ -124,12 +124,12 @@ public class NdCodebase {
 		return isVerbose;
 	}
 	
-	void put(NdType type){
+	void put(NdObjectType type){
 		
 		
-		typesBySerialName.put(type.getSerialName(), type);
+		objectTypesByFrozenName.put(type.getSerialName(), type);
 		
-		typesByRuntimeName.put(type.getBaseType().getName(), type);
+		objectTypesByRuntimeName.put(type.getBaseType().getName(), type);
 	}
 
 	
@@ -138,8 +138,8 @@ public class NdCodebase {
 	 * @param name
 	 * @return
 	 */
-	public NdType getTypeBySerialName(String name) {
-		return typesBySerialName.get(name);
+	public NdObjectType getTypeByFrozenName(String name) {
+		return objectTypesByFrozenName.get(name);
 	}
 	
 	
@@ -148,8 +148,8 @@ public class NdCodebase {
 	 * @param name
 	 * @return
 	 */
-	public NdType getTypeByRuntimeName(String name) {
-		return typesByRuntimeName.get(name);
+	public NdObjectType getTypeByRuntimeName(String name) {
+		return objectTypesByRuntimeName.get(name);
 	}
 	
 	/**
@@ -157,8 +157,8 @@ public class NdCodebase {
 	 * @param outboundTypeName
 	 * @return
 	 */
-	public NdType getTypeByCode(int code) {
-		return typesByCode[code];
+	public NdObjectType getTypeByCode(int code) {
+		return objectTypesByCode[code];
 	}
 
 	/**
@@ -166,15 +166,15 @@ public class NdCodebase {
 	 * (Compilation time only)
 	 * @param consumer
 	 */
-	public void forEachObjectType(BiConsumer<String, NdType> consumer) {
-		typesBySerialName.forEach(consumer);
+	public void forEachObjectType(BiConsumer<String, NdObjectType> consumer) {
+		objectTypesByFrozenName.forEach(consumer);
 	}
 	
 
 
 
 	public boolean isTypeKnown(Class<?> type) {
-		return typesByRuntimeName.containsKey(type.getName());
+		return objectTypesByRuntimeName.containsKey(type.getName());
 	}
 
 	/**
@@ -183,13 +183,13 @@ public class NdCodebase {
 	 * @return
 	 * @throws IOException 
 	 */
-	public NdType getType(Object object) {
-		return typesByRuntimeName.get(object.getClass().getName());
+	public NdObjectType getType(Object object) {
+		return objectTypesByRuntimeName.get(object.getClass().getName());
 	}
 
 
 	public void DEBUG_print() {
-		typesBySerialName.forEach((_, type) -> type.DEBUG_print(""));
+		objectTypesByFrozenName.forEach((_, type) -> type.DEBUG_print(""));
 	}
 	
 	

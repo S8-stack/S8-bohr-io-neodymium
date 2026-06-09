@@ -5,7 +5,7 @@ import java.util.Queue;
 
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdFieldFactory;
-import com.s8.bohr.io.neodymium.type.NdTypeBuilder;
+import com.s8.bohr.io.neodymium.type.NdObjectTypeBuilder;
 import com.s8.meta.api.annotations.S8ObjectType;
 
 
@@ -31,7 +31,7 @@ public class NdSweepBuilder {
 	/**
 	 * 
 	 */
-	private Queue<NdTypeBuilder> queue = new ArrayDeque<NdTypeBuilder>();
+	private Queue<NdObjectTypeBuilder> queue = new ArrayDeque<NdObjectTypeBuilder>();
 	
 	
 
@@ -44,7 +44,7 @@ public class NdSweepBuilder {
 	}
 	
 	
-	public void start(NdTypeBuilder typeBuilder) {
+	public void start(NdObjectTypeBuilder typeBuilder) {
 		queue.add(typeBuilder);
 	}
 
@@ -68,11 +68,11 @@ public class NdSweepBuilder {
 			if(typeAnnotation != null) {
 				
 				String serialName = typeAnnotation.name();
-				if(codebase.typesBySerialName.containsKey(serialName)) {
+				if(codebase.objectTypesByFrozenName.containsKey(serialName)) {
 					throw new NdBuildException("Conflict for serial name: "+serialName+ ", for class : "+type.getName());
 				}
 				
-				queue.add(new NdTypeBuilder(type, typeAnnotation, isVerbose));
+				queue.add(new NdObjectTypeBuilder(type, typeAnnotation, isVerbose));
 			}
 		}
 	}
@@ -91,7 +91,7 @@ public class NdSweepBuilder {
 
 
 		int count = 0;
-		NdTypeBuilder typeBuilder;
+		NdObjectTypeBuilder typeBuilder;
 		while(!queue.isEmpty() && count < MAX_DEPTH) {
 			typeBuilder = queue.poll();
 
