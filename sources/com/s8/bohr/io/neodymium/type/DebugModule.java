@@ -5,7 +5,12 @@ import java.io.Writer;
 
 import com.s8.bohr.atom.S8ShellStructureException;
 import com.s8.bohr.io.neodymium.fields.NdField;
+import com.s8.bohr.io.neodymium.object.NdVertex;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
+
+
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
 
 
 /**
@@ -51,7 +56,7 @@ public class DebugModule {
 		writer.write(')');
 
 		// adevrtise index
-		writer.write(" index="+object.S8_id.toString());
+		writer.write(" index="+((NdVertex) object._S8_vertex).id.toString());
 		writer.write(" {\n");
 
 		// loop through fields
@@ -103,7 +108,7 @@ public class DebugModule {
 				writer.write(')');
 
 				// adevrtise index
-				writer.write(" index="+(left.S8_id.toString()));
+				writer.write(" index=" + id(left));
 				writer.write(" {");
 
 				// loop through fields

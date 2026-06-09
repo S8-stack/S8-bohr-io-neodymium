@@ -1,5 +1,7 @@
 package com.s8.bohr.io.neodymium.branch.operations;
 
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -15,8 +17,8 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 /**
  * 
  *
- * @author Pierre Convert
- * Copyright (C) 2022, Pierre Convert. All rights reserved.
+ * @author Pierre Convert Copyright (C) 2022, Pierre Convert. All rights
+ *         reserved.
  * 
  */
 public class CommitNdModule {
@@ -24,12 +26,12 @@ public class CommitNdModule {
 	/**
 	 * Update
 	 * 
-	 * @throws IOException 
-	 * @throws S8ShellStructureException 
+	 * @throws IOException
+	 * @throws S8ShellStructureException
 	 * 
 	 */
-	public static NdGraphDelta generateDelta(NdGraph origin, NdGraph target) throws IOException, S8ShellStructureException {
-
+	public static NdGraphDelta generateDelta(NdGraph origin, NdGraph target)
+			throws IOException, S8ShellStructureException {
 
 		/* create new delta */
 		NdGraphDelta delta = new NdGraphDelta(origin.version + 1);
@@ -42,10 +44,10 @@ public class CommitNdModule {
 			try {
 				/* update case */
 				NdVertex baseVertex;
-				if((baseVertex = origin.vertices.get(id)) != null) {
+				if ((baseVertex = origin.vertices.get(id)) != null) {
 					vertex.publishUpdate(baseVertex, objectDeltas);
 				}
-				/* create case  */
+				/* create case */
 				else {
 					vertex.publishCreate(objectDeltas);
 				}
@@ -55,8 +57,6 @@ public class CommitNdModule {
 		});
 		/* <vertices> */
 
-
-
 		/* <exposure> */
 		RepoS8Object[] baseExposure = origin.exposure;
 		int baseRange = baseExposure.length;
@@ -64,30 +64,26 @@ public class CommitNdModule {
 		int range = exposure.length;
 		int r = baseRange < range ? baseRange : range;
 
-
 		/* common part of range */
-		for(int slot = 0; slot < r; slot++) {
+		for (int slot = 0; slot < r; slot++) {
 			RepoS8Object exposed = exposure[slot];
 			RepoS8Object b = baseExposure[slot];
-			if(exposed != null && 
-					(b == null || !b.S8_id.equals(exposed.S8_id))) {
-				objectDeltas.add(new ExposeNdObjectDelta(exposed.S8_id, slot));
+			if (exposed != null && (b == null || !id(b).equals(id(exposed)))) {
+				objectDeltas.add(new ExposeNdObjectDelta(id(exposed), slot));
 			}
 		}
 
 		/* range extension */
-		for(int slot = r; slot < range; slot++) {
+		for (int slot = r; slot < range; slot++) {
 			RepoS8Object exposed = exposure[slot];
-			objectDeltas.add(new ExposeNdObjectDelta(exposed.S8_id, slot));
+			objectDeltas.add(new ExposeNdObjectDelta(id(exposed), slot));
 		}
 
 		/* <exposure> */
-
 
 		delta.lastAssignedIndex = target.lastAssignedIndex;
 
 		return delta;
 	}
-
 
 }

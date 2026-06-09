@@ -9,6 +9,9 @@ import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
+
 /**
  * 
  * 
@@ -61,7 +64,7 @@ public abstract class CollectionNdField extends NdField {
 				writer.write("(");
 				writer.write(item.getClass().getCanonicalName());
 				writer.write("): ");
-				writer.write(item.S8_id.toString());	
+				writer.write(id(item));	
 			}
 			else {
 				writer.write("null");

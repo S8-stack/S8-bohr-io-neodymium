@@ -1,5 +1,7 @@
 package com.s8.bohr.io.neodymium.branch.operations;
 
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
 import java.io.IOException;
 import java.io.Writer;
 import java.util.Map;
@@ -73,8 +75,8 @@ public class CompareNdModule {
 			RepoS8Object exposed = exposure[slot];
 			RepoS8Object b = baseExposure[slot];
 			if(exposed != null && 
-				(b == null || !b.S8_id.equals(exposed.S8_id))) {
-				writer.append("Exposure is not the same: "+b.S8_id+"\n");
+				(b == null || !id(b).equals(id(exposed)))) {
+				writer.append("Exposure is not the same: " + id(b) + "\n");
 			}
 		}
 		

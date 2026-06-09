@@ -34,6 +34,11 @@ import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
+
+
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
+
 /**
  * <p>
  * Internal object ONLY
@@ -292,7 +297,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 			value.forEach((key, object) -> {
 				int i = counter.get();
 				keys[i] = key;
-				indices[i] = object.S8_id;
+				indices[i] = id(object);
 			});
 
 			handler.set(clone, clonedMap);
@@ -332,7 +337,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 			map.forEach((key, obj) -> {
 				int i = counter.get();
 				keys[i] = key;
-				indices[i] = (obj != null ? obj.S8_id : null);
+				indices[i] = (obj != null ? id(obj) : null);
 			});
 			return new S8ObjectMapNdFieldDelta<>(this, keys, indices);
 		} else {
@@ -368,7 +373,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 			if ((obj0 == null && obj1 != null) || (obj1 == null && obj0 != null) // one is null while the other is
 																					// non-null
 					|| (obj0 != null && obj1 != null // both non null with different indices
-							&& !obj0.S8_id.equals(obj1.S8_id))) {
+							&& !id(obj0).equals(id(obj1)))) {
 				return false;
 			}
 		}
@@ -400,7 +405,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 					writer.write(" = (");
 					writer.write(value.getClass().getCanonicalName());
 					writer.write("): ");
-					writer.write(value.S8_id.toString());
+					writer.write(id(value));
 				} else {
 					writer.write("null");
 				}
@@ -533,7 +538,7 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 
 					/* value */
 					T itemObject = entry.getValue();
-					outflow.putStringUTF8(itemObject != null ? itemObject.S8_id : null);
+					outflow.putStringUTF8(itemObject != null ? id(itemObject) : null);
 				}
 			} else {
 				// advertise NULL

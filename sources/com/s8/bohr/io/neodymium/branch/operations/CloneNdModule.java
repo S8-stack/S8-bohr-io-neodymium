@@ -1,5 +1,8 @@
 package com.s8.bohr.io.neodymium.branch.operations;
 
+
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -40,11 +43,13 @@ public class CloneNdModule {
 		origin.vertices.forEach((id, vertex) -> {
 			try {
 				RepoS8Object objectClone = vertex.type.deepClone(vertex.object, scope);
-				objectClone.S8_id = id;
-				NdVertex vertexClone = new NdVertex(vertex.type);
-				vertexClone.object = objectClone;
 				
-				cloneVertices.put(id, vertexClone);
+				NdVertex cloneVertex = (NdVertex) objectClone._S8_vertex;
+				cloneVertex.spin = false;
+				cloneVertex.id = id;
+				cloneVertex.type = vertex.type;
+				
+				cloneVertices.put(id, cloneVertex);
 			}
 			catch (IOException e) {
 				e.printStackTrace();
@@ -64,7 +69,7 @@ public class CloneNdModule {
 		RepoS8Object exposed;
 		for(int slot = 0; slot < range; slot++) {
 			if((exposed = baseExposure[slot]) != null) {
-				cloneExposure[slot] = cloneVertices.get(exposed.S8_id).object;
+				cloneExposure[slot] = cloneVertices.get(id(exposed)).object;
 			}
 		}
 		/* </exposure> */

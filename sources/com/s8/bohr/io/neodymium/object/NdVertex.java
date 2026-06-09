@@ -31,23 +31,29 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Vertex;
  * 
  */
 public class NdVertex extends RepoS8Vertex {
-
+	
+	
 
 
 	/**
-	 * 
+	 * DO NOT USE THIS FIELD: S8 SYSTEM ONLY.
+	 * This index acts as an internal identifier and is automatically assigned at
+	 * commit time.
 	 */
-	//public final NdBranch branch;
+	public String id = null;
 
+
+	/**
+	 * DO NOT USE THIS FIELD: S8 SYSTEM ONLY.
+	 * spin for fast graph exploration.
+	 */
+	public boolean spin = false;
+	
+	
 	/**
 	 * 
 	 */
-	public final NdType type;
-
-
-	public RepoS8Object object;
-
-
+	public NdType type;
 
 
 
@@ -62,15 +68,11 @@ public class NdVertex extends RepoS8Vertex {
 	 * @param branch
 	 * @param type
 	 */
-	public NdVertex(NdType type) {
-		super();
-		this.type = type;
+	public NdVertex(RepoS8Object object) {
+		super(object);
 	}
 
 
-	public String getIndex() {
-		return object.S8_id;
-	}
 
 
 	/**
@@ -120,7 +122,7 @@ public class NdVertex extends RepoS8Vertex {
 	 */
 	public void publishCreate(List<NdObjectDelta> objectDeltas) throws NdIOException {
 		
-		String index = object.S8_id;
+		String index = id;
 		
 		List<NdFieldDelta> fieldDeltas = new ArrayList<NdFieldDelta>();
 
@@ -162,7 +164,7 @@ public class NdVertex extends RepoS8Vertex {
 		
 		/* publish only if has deltas */
 		if(hasDelta) {
-			objectDeltas.add(new UpdateNdObjectDelta(object.S8_id, type, fieldDeltas));
+			objectDeltas.add(new UpdateNdObjectDelta(id, type, fieldDeltas));
 		}
 	}
 }

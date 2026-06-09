@@ -29,6 +29,8 @@ import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
 /**
  * 
  *
@@ -168,7 +170,7 @@ public class S8ObjectNdField extends NdField {
 	public void deepClone(RepoS8Object origin, RepoS8Object clone, BuildScope scope) throws NdIOException {
 		RepoS8Object value = (RepoS8Object) handler.get(origin);
 		if(value!=null) {
-			String index = value.S8_id;
+			String index = id(value);
 			
 			if(index == null) {
 				throw new NdIOException("This object has no id: "+index+" -> "+value.getClass()+" in "+origin.getClass());
@@ -205,7 +207,7 @@ public class S8ObjectNdField extends NdField {
 			return true;
 		}
 		else {
-			return !baseValue.S8_id.equals(updateValue.S8_id);
+			return !id(baseValue).equals(id(updateValue));
 		}
 	}
 
@@ -214,7 +216,7 @@ public class S8ObjectNdField extends NdField {
 	@Override
 	public S8ObjectNdFieldDelta produceDiff(RepoS8Object object) throws NdIOException {
 		RepoS8Object value = (RepoS8Object) handler.get(object);
-		return new S8ObjectNdFieldDelta(this, value != null ? value.S8_id : null);
+		return new S8ObjectNdFieldDelta(this, value != null ? id(value) : null);
 	}
 
 
@@ -225,7 +227,7 @@ public class S8ObjectNdField extends NdField {
 			writer.write("(");
 			writer.write(value.getClass().getCanonicalName());
 			writer.write("): ");
-			writer.write(value.S8_id.toString());	
+			writer.write(id(value));	
 		}
 		else {
 			writer.write("null");
@@ -316,7 +318,7 @@ public class S8ObjectNdField extends NdField {
 		@Override
 		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
 			RepoS8Object value = (RepoS8Object) handler.get(object);
-			outflow.putStringUTF8(value != null ? value.S8_id : null);
+			outflow.putStringUTF8(value != null ? id(value) : null);
 		}
 		
 		@Override

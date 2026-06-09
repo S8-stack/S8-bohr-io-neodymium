@@ -34,6 +34,9 @@ import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
+
 
 /**
  * <p> Internal object ONLY</p>
@@ -282,7 +285,7 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 			List<T> clonedList = new ArrayList<T>(n);
 			String[] indices = new String[n];
 			for(int i=0; i<n; i++) {
-				indices[i] = value.get(i).S8_id;
+				indices[i] = id(value.get(i));
 			}
 
 			handler.set(clone, clonedList);
@@ -326,7 +329,7 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 			RepoS8Object item;
 			for(int i=0; i<n; i++) {
 				item = array.get(i);
-				indices[i] = (item != null ? item.S8_id : null);	
+				indices[i] = (item != null ? id(item) : null);	
 			}
 		}
 		return new S8ObjectListNdFieldDelta<>(this, indices);
@@ -351,9 +354,13 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 		for(int i=0; i<n0; i++) {
 			obj0 = array0.get(i);
 			obj1 = array1.get(i);
-			if((obj0==null && obj1!=null) || (obj1==null && obj0!=null) // one is null while the other is non-null
-					|| (obj0!=null  && obj1!=null // both non null with different indices
-					&& !obj0.S8_id.equals(obj1.S8_id))) { 
+			if((obj0==null && obj1!=null) || 
+					
+					// one is null while the other is non-null
+					(obj1==null && obj0!=null) || 
+					
+					// both non null with different indices
+					(obj0!=null  && obj1!=null && !id(obj0).equals(id(obj1)))) { 
 				return false; 
 			}
 		}
@@ -382,7 +389,7 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 					writer.write("(");
 					writer.write(value.getClass().getCanonicalName());
 					writer.write("): ");
-					writer.write(value.S8_id.toString());
+					writer.write(id(value));
 				}
 				else {
 					writer.write("null");
@@ -525,7 +532,7 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 				outflow.putUInt7x(length);
 				for(int i=0; i<length; i++) {
 					T itemObject = list.get(i);
-					outflow.putStringUTF8(itemObject!=null ? itemObject.S8_id : null);
+					outflow.putStringUTF8(itemObject!=null ? id(itemObject) : null);
 				}
 			}
 			else {

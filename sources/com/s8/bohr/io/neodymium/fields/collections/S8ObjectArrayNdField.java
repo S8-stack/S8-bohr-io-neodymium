@@ -29,6 +29,10 @@ import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
+
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
+
 /**
  * 
  *
@@ -207,7 +211,7 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 			String[] itemIdentifers = new String[n];
 			for(int i=0; i<n; i++) {
 				RepoS8Object object = objects[i];
-				itemIdentifers[i] = object != null ? object.S8_id : null;
+				itemIdentifers[i] = object != null ? id(object) : null;
 			}
 			
 			
@@ -250,7 +254,7 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 			RepoS8Object item;
 			for(int i=0; i<n; i++) {
 				item = array[i];
-				indices[i] = item != null ? item.S8_id : null;
+				indices[i] = item != null ? id(item) : null;
 			}
 		}
 		return new S8ObjectArrayNdFieldDelta(this, indices);
@@ -281,7 +285,7 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 					|| (obj1==null && obj0!=null) 
 					
 					// both non null with different indices
-					|| (obj0!=null && obj1!=null && !obj0.S8_id.equals(obj1.S8_id))) { 
+					|| (obj0!=null && obj1!=null && !id(obj0).equals(id(obj1)))) { 
 				return false; 
 			}
 		}
@@ -410,7 +414,7 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 				outflow.putUInt7x(length);
 				for(int i=0; i<length; i++) {
 					RepoS8Object itemObject = array[i];
-					outflow.putStringUTF8(itemObject != null ? itemObject.S8_id : null);
+					outflow.putStringUTF8(itemObject != null ? id(itemObject) : null);
 				}
 			}
 			else {

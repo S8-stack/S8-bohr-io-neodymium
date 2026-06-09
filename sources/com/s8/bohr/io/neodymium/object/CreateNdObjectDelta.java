@@ -68,26 +68,23 @@ public class CreateNdObjectDelta extends NdObjectDelta {
 
 		// create object
 		RepoS8Object object = type.createNewInstance();
+		
+		NdVertex vertex = (NdVertex) object._S8_vertex;
 
 		/* clear spin */
-		object.S8_spin = false;
+		vertex.spin = false;
 
 		/* assign object id */
-		object.S8_id = index;
+		vertex.id = index;
+		
+		vertex.type = type;
 
 		/* consume diff */
 		type.consumeDiff(object, deltas, scope);
 
 
-		/* retrieve vertex */
-		NdVertex vertex = graph.vertices.get(index);
-		if(vertex == null) { 
-			/* this case happens when object creation does not come from I/O */
-			vertex = new NdVertex(type);
-			graph.vertices.put(index, vertex);
-		}
-
-		vertex.object = object;
+		/* store vertex */
+		graph.vertices.put(index, vertex);
 	}
 
 

@@ -1,5 +1,8 @@
 package com.s8.bohr.io.neodymium.branch;
 
+import static com.s8.bohr.io.neodymium.NdUtils.setSpin;
+import static com.s8.bohr.io.neodymium.NdUtils.spin;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,7 +79,7 @@ public class MappingModule {
 			
 			@Override
 			public void accept(RepoS8Object object) throws NdIOException {
-				if(!object.S8_spin) {
+				if(!spin(object)) {
 					
 					/* retrieve type */
 					NdType type = codebase.getType(object);
@@ -85,14 +88,12 @@ public class MappingModule {
 						throw new NdIOException("Cannot find type of: "+object.getClass().getName());
 					}
 					
-					String id = object.S8_id;
+					NdVertex vertex = (NdVertex) object._S8_vertex;
+					
+					String id = vertex.id;
 
 					/* create vertex */
-					NdVertex vertex = new NdVertex(type);
-
-					/* assign object to vertex */
-					vertex.object = object;
-					object.S8_vertex = vertex;
+					vertex.type = type;
 					
 
 					// else, object already known from update branch base
@@ -102,15 +103,16 @@ public class MappingModule {
 						id = idGen.generate();
 
 						/* index */
-						object.S8_id = id;
+						vertex.id = id;
 					}
 
 					/* append vertex */
 					vertices.put(id, vertex);
 					
-					queue.add((NdVertex) object.S8_vertex);
+					queue.add(vertex);
 					rollback.add(object);
-					object.S8_spin = true;	
+					
+					vertex.spin = true;	
 				}
 			}
 		};
@@ -130,7 +132,7 @@ public class MappingModule {
 		while((vertex = queue.poll()) != null) { vertex.sweep(crawler); }
 		
 		// rollback
-		rollback.forEach(object -> { object.S8_spin = false; });
+		rollback.forEach(object -> { setSpin(object, false); });
 		
 		
 		return new NdGraph(version, vertices, objects, idGen.getLastAssignedIndex());
