@@ -305,11 +305,12 @@ public class EnumNdField extends NdField {
 		}
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, ((EnumNdFieldDelta) delta).value);
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, ((EnumNdFieldDelta) delta).value);
 		}
 
-		public abstract void serialize(ByteOutflow outflow, Object value) throws IOException;
+		public abstract void publishValue(ByteOutflow outflow, Object value) throws IOException;
 	}
 
 
@@ -320,7 +321,7 @@ public class EnumNdField extends NdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.UINT8);
 		}
-		public @Override void serialize(ByteOutflow outflow, Object value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, Object value) throws IOException {
 			int code = ((Enum<?>) value).ordinal();
 			outflow.putUInt8(code);
 		}
@@ -333,7 +334,7 @@ public class EnumNdField extends NdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.UINT16);
 		}
-		public @Override void serialize(ByteOutflow outflow, Object value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, Object value) throws IOException {
 			int code = ((Enum<?>) value).ordinal();
 			outflow.putUInt16(code);
 		}
@@ -346,7 +347,7 @@ public class EnumNdField extends NdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.UINT32);
 		}
-		public @Override void serialize(ByteOutflow outflow, Object value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, Object value) throws IOException {
 			int code = ((Enum<?>) value).ordinal();
 			outflow.putUInt32(code);
 		}

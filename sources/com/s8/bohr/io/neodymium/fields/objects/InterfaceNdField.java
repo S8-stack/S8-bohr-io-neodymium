@@ -310,7 +310,8 @@ public class InterfaceNdField extends NdField {
 
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
 			outflow.putStringUTF8(((InterfaceNdFieldDelta) delta).index);
 		}
 	}

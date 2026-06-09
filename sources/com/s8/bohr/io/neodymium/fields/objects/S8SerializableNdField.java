@@ -325,7 +325,9 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 		}
 
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			
 			@SuppressWarnings("unchecked")
 			S8Serializable value = ((S8SerializableNdFieldDelta<T>) delta).value;
 			if(value != null) {

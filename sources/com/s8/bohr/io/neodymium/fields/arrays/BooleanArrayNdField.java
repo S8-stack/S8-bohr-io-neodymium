@@ -245,11 +245,7 @@ public class BooleanArrayNdField extends PrimitiveArrayNdField {
 
 		public BOOL8Composer(int code) { super(code); }
 
-		@Override
-		public void publishFlowEncoding(ByteOutflow outflow) throws IOException {
-			outflow.putUInt8(BOHR_Types.ARRAY);
-			outflow.putUInt8(BOHR_Types.BOOL8);
-		}
+		
 
 		@Override
 		public BooleanArrayNdField getField() {
@@ -258,11 +254,20 @@ public class BooleanArrayNdField extends PrimitiveArrayNdField {
 
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, ((BooleanArrayNdFieldDelta) delta).value);
+		public void publishFlowEncoding(ByteOutflow outflow) throws IOException {
+			outflow.putUInt8(BOHR_Types.ARRAY);
+			outflow.putUInt8(BOHR_Types.BOOL8);
+		}
+		
+		
+		@Override
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, ((BooleanArrayNdFieldDelta) delta).value);
 		}
 
-		public void serialize(ByteOutflow outflow, boolean[] value) throws IOException {
+		
+		public void publishValue(ByteOutflow outflow, boolean[] value) throws IOException {
 			if(value != null) {
 				int length = value.length;
 				outflow.putUInt7x(length);

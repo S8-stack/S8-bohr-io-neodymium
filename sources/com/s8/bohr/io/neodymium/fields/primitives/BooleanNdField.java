@@ -175,7 +175,8 @@ public class BooleanNdField extends PrimitiveNdField {
 		}
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
 			outflow.putBool8(((BooleanNdFieldDelta) delta).value);
 		}
 	}

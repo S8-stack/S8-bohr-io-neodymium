@@ -522,11 +522,12 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 
 
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, ((S8ObjectListNdFieldDelta<?>) delta).itemIdentifiers);
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, ((S8ObjectListNdFieldDelta<?>) delta).itemIdentifiers);
 		}
 
-		public void serialize(ByteOutflow outflow, String[] indices) throws IOException {
+		public void publishValue(ByteOutflow outflow, String[] indices) throws IOException {
 			if(indices!=null) {
 				int length = indices.length;
 				outflow.putUInt7x(length);

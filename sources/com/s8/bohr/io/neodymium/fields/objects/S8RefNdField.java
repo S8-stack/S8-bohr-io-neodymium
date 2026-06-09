@@ -316,7 +316,8 @@ public class S8RefNdField extends NdField {
 		}
 
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
 			NdRef<?> value = ((S8RefNdFieldDelta) delta).ref;
 			NdRef.write(value, outflow);
 		}

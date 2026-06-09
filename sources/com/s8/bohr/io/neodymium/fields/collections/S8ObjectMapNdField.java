@@ -518,12 +518,13 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, (S8ObjectMapNdFieldDelta<?>) delta);
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, (S8ObjectMapNdFieldDelta<?>) delta);
 		}
 
 		
-		public void serialize(ByteOutflow outflow, S8ObjectMapNdFieldDelta<?> delta) throws IOException {
+		public void publishValue(ByteOutflow outflow, S8ObjectMapNdFieldDelta<?> delta) throws IOException {
 			if (delta.itemIdentifiers != null) {
 				String[] keys = delta.itemKeys;
 				String[] indices = delta.itemIdentifiers;

@@ -40,10 +40,7 @@ public abstract class NdFieldComposer {
 	 * @param outflow
 	 * @throws IOException
 	 */
-	public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-		publishFieldHeader(outflow);
-		publishValue(delta, outflow);
-	}
+	public abstract void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException;
 
 
 
@@ -91,19 +88,6 @@ public abstract class NdFieldComposer {
 	 * @throws IOException 
 	 */
 	public abstract void publishFlowEncoding(ByteOutflow outflow) throws IOException;
-
-	public abstract void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException;
-
 	
-	
-	/**
-	 * 
-	 * @param delta
-	 * @param outflow
-	 * @throws IOException
-	 */
-	public void serializeDelta(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-		publishFieldHeader(outflow);
-		publishValue(delta, outflow);
-	}
+
 }

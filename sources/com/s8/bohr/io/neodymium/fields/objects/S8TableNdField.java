@@ -300,7 +300,8 @@ public class S8TableNdField extends NdField {
 		}
 
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
 			S8Table.write(((S8TableNdFieldDelta) delta).table, outflow);
 		}
 	}

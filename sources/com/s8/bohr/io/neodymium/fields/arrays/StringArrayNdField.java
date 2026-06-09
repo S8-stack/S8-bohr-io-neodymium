@@ -266,12 +266,13 @@ public class StringArrayNdField extends PrimitiveArrayNdField {
 
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, ((StringArrayNdFieldDelta) delta).value);
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, ((StringArrayNdFieldDelta) delta).value);
 		}
 		
 		
-		public void serialize(ByteOutflow outflow, String[] value) throws IOException {
+		public void publishValue(ByteOutflow outflow, String[] value) throws IOException {
 			if(value != null) {
 				int length = value.length;
 				outflow.putUInt7x(length);

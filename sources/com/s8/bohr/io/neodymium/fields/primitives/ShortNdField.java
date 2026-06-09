@@ -205,11 +205,12 @@ public class ShortNdField extends PrimitiveNdField {
 		}
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, ((ShortNdFieldDelta) delta).value);
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, ((ShortNdFieldDelta) delta).value);
 		}
 
-		public abstract void serialize(ByteOutflow outflow, short value) throws IOException;
+		public abstract void publishValue(ByteOutflow outflow, short value) throws IOException;
 	}
 
 
@@ -218,7 +219,7 @@ public class ShortNdField extends PrimitiveNdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.UINT8);
 		}
-		public @Override void serialize(ByteOutflow outflow, short value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short value) throws IOException {
 			outflow.putUInt8((int) value);
 		}
 	}
@@ -228,7 +229,7 @@ public class ShortNdField extends PrimitiveNdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.UINT16);
 		}
-		public @Override void serialize(ByteOutflow outflow, short value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short value) throws IOException {
 			outflow.putUInt16((int) value);
 		}
 	}
@@ -239,7 +240,7 @@ public class ShortNdField extends PrimitiveNdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.INT8);
 		}
-		public @Override void serialize(ByteOutflow outflow, short value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short value) throws IOException {
 			outflow.putInt8((byte) value);
 		}
 	}
@@ -249,7 +250,7 @@ public class ShortNdField extends PrimitiveNdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.INT16);
 		}
-		public @Override void serialize(ByteOutflow outflow, short value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short value) throws IOException {
 			outflow.putInt16(value);
 		}
 	}

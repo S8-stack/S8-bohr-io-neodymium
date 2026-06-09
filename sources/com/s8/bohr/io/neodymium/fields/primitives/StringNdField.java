@@ -194,7 +194,8 @@ public class StringNdField extends PrimitiveNdField {
 		}
 
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
 			outflow.putStringUTF8(((StringNdFieldDelta) delta).value);	
 		}
 	}

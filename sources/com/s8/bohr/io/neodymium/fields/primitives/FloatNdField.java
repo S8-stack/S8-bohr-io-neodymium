@@ -179,11 +179,12 @@ public class FloatNdField extends PrimitiveNdField {
 		}
 
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, ((FloatNdFieldDelta) delta).value);
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, ((FloatNdFieldDelta) delta).value);
 		}
 
-		public abstract void serialize(ByteOutflow outflow, float value) throws IOException;
+		public abstract void publishValue(ByteOutflow outflow, float value) throws IOException;
 	}
 
 
@@ -192,7 +193,7 @@ public class FloatNdField extends PrimitiveNdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.FLOAT32);
 		}
-		public @Override void serialize(ByteOutflow outflow, float value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, float value) throws IOException {
 			outflow.putFloat32(value);
 		}
 	}
@@ -202,7 +203,7 @@ public class FloatNdField extends PrimitiveNdField {
 		public @Override void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.FLOAT64);
 		}
-		public @Override void serialize(ByteOutflow outflow, float value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, float value) throws IOException {
 			outflow.putFloat64((double) value);
 		}
 	}

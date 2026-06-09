@@ -315,7 +315,8 @@ public class S8ObjectNdField extends NdField {
 		}
 
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
 			outflow.putStringUTF8(((S8ObjectNdFieldDelta) delta).index);
 		}
 	}

@@ -308,11 +308,12 @@ public class ShortArrayNdField extends PrimitiveArrayNdField {
 
 		
 		@Override
-		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			serialize(outflow, ((ShortArrayNdFieldDelta) delta).value);
+		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+			publishFieldHeader(outflow);
+			publishValue(outflow, ((ShortArrayNdFieldDelta) delta).value);
 		}
 
-		public abstract void serialize(ByteOutflow outflow, short[] value) throws IOException;
+		public abstract void publishValue(ByteOutflow outflow, short[] value) throws IOException;
 	}
 
 
@@ -322,7 +323,7 @@ public class ShortArrayNdField extends PrimitiveArrayNdField {
 			outflow.putUInt8(BOHR_Types.ARRAY);
 			outflow.putUInt8(BOHR_Types.UINT8);
 		}
-		public @Override void serialize(ByteOutflow outflow, short[] value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short[] value) throws IOException {
 			if(value != null) {
 				int length = value.length;
 				outflow.putUInt7x(length);
@@ -338,7 +339,7 @@ public class ShortArrayNdField extends PrimitiveArrayNdField {
 			outflow.putUInt8(BOHR_Types.ARRAY);
 			outflow.putUInt8(BOHR_Types.UINT16);
 		}
-		public @Override void serialize(ByteOutflow outflow, short[] value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short[] value) throws IOException {
 			if(value != null) {
 				int length = value.length;
 				outflow.putUInt7x(length);
@@ -356,7 +357,7 @@ public class ShortArrayNdField extends PrimitiveArrayNdField {
 			outflow.putUInt8(BOHR_Types.ARRAY);
 			outflow.putUInt8(BOHR_Types.INT8);
 		}
-		public @Override void serialize(ByteOutflow outflow, short[] value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short[] value) throws IOException {
 			if(value != null) {
 				int length = value.length;
 				outflow.putUInt7x(length);
@@ -372,7 +373,7 @@ public class ShortArrayNdField extends PrimitiveArrayNdField {
 			outflow.putUInt8(BOHR_Types.ARRAY);
 			outflow.putUInt8(BOHR_Types.INT16);
 		}
-		public @Override void serialize(ByteOutflow outflow, short[] value) throws IOException {
+		public @Override void publishValue(ByteOutflow outflow, short[] value) throws IOException {
 			if(value != null) {
 				int length = value.length;
 				outflow.putUInt7x(length);
