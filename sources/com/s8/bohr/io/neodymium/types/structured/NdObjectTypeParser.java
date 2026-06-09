@@ -1,11 +1,13 @@
 package com.s8.bohr.io.neodymium.types.structured;
 
 import static com.s8.bohr.atom.protocol.BOHR_Keywords.CLOSE_NODE;
+import static com.s8.bohr.atom.protocol.BOHR_Keywords.DECLARE_SERIAL_TYPE;
 import static com.s8.bohr.atom.protocol.BOHR_Keywords.DECLARE_FIELD;
 import static com.s8.bohr.atom.protocol.BOHR_Keywords.SET_VALUE;
 
 import java.io.IOException;
 
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
 import com.s8.bohr.io.neodymium.fields.NdFieldParser;
@@ -101,7 +103,7 @@ public class NdObjectTypeParser {
 	 * @param inflow
 	 * @throws IOException
 	 */
-	public void parse(ByteInflow inflow, DeltaListener listener) throws IOException {
+	public void parse(NdInbound inbound, ByteInflow inflow, DeltaListener listener) throws IOException {
 
 		// code, fieldCode
 		int code, fieldCode;
@@ -111,6 +113,16 @@ public class NdObjectTypeParser {
 
 		while((code = inflow.getUInt8()) != CLOSE_NODE) {
 			switch(code) {
+			
+			
+			
+			case DECLARE_SERIAL_TYPE:
+
+				inbound.declareSerialType(inflow);
+				
+				
+				break;
+			
 
 			case DECLARE_FIELD: 
 

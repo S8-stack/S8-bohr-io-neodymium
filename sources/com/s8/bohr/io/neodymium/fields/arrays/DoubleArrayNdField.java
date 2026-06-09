@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.Writer;
 
 import com.s8.bohr.atom.protocol.BOHR_Types;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
@@ -206,7 +208,7 @@ public class DoubleArrayNdField extends PrimitiveArrayNdField {
 		}
 
 		@Override
-		public NdFieldDelta deserializeDelta(ByteInflow inflow) throws IOException {
+		public NdFieldDelta deserializeDelta(NdInbound inbound, ByteInflow inflow) throws IOException {
 			return new DoubleArrayNdFieldDelta(DoubleArrayNdField.this, deserialize(inflow));
 		}
 
@@ -265,7 +267,8 @@ public class DoubleArrayNdField extends PrimitiveArrayNdField {
 
 		
 		@Override
-		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, NdOutbound outbound, ByteOutflow outflow) throws IOException {
+			declareField(outflow);
 			publishFieldHeader(outflow);
 			publishValue(outflow, ((DoubleArrayNdFieldDelta) delta).value);
 		}

@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Queue;
 
 import com.s8.bohr.atom.protocol.BOHR_Types;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
@@ -455,7 +457,7 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 		}
 
 		@Override
-		public NdFieldDelta deserializeDelta(ByteInflow inflow) throws IOException {
+		public NdFieldDelta deserializeDelta(NdInbound inbound, ByteInflow inflow) throws IOException {
 			return new S8ObjectListNdFieldDelta<>(S8ObjectListNdField.this,  deserializeIndices(inflow));
 		}
 
@@ -522,7 +524,8 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 
 
 		@Override
-		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, NdOutbound outbound, ByteOutflow outflow) throws IOException {
+			declareField(outflow);
 			publishFieldHeader(outflow);
 			publishValue(outflow, ((S8ObjectListNdFieldDelta<?>) delta).itemIdentifiers);
 		}

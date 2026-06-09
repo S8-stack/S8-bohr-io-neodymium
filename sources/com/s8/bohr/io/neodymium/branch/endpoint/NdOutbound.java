@@ -9,6 +9,8 @@ import com.s8.bohr.io.neodymium.branch.NdGraphDelta;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
+import com.s8.bohr.io.neodymium.types.serialized.NdSerialType;
+import com.s8.bohr.io.neodymium.types.serialized.NdSerialTypeComposer;
 import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
 import com.s8.bohr.io.neodymium.types.structured.NdObjectTypeComposer;
 import com.s8.meta.api.bytes.ByteOutflow;
@@ -25,18 +27,24 @@ public class NdOutbound {
 
 	private final NdCodebase codebase;
 
-	private long typeCode = 0;
+	private long serialTypeCode = 0;
 
+	
+	private final Map<String, NdSerialTypeComposer> serialComposers;
+
+
+	private long objectTypeCode = 0;
 	/**
 	 * 
 	 */
-	private final Map<String, NdObjectTypeComposer> composers;
+	private final Map<String, NdObjectTypeComposer> objectComposers;
 
 
 	public NdOutbound(NdCodebase codebase) {
 		super();
 		this.codebase = codebase;
-		this.composers = new HashMap<>();
+		this.serialComposers = new HashMap<>();
+		this.objectComposers = new HashMap<>();
 	}
 
 
@@ -47,9 +55,9 @@ public class NdOutbound {
 	 * @return
 	 * @throws NdIOException
 	 */
-	public NdObjectTypeComposer getComposer(Class<?> type) throws NdIOException {
+	public NdObjectTypeComposer getObjectComposer(Class<?> type) throws NdIOException {
 		String runtimeName = type.getName();
-		return getComposer(runtimeName);
+		return getObjectComposer(runtimeName);
 	}
 
 	/**
@@ -58,11 +66,53 @@ public class NdOutbound {
 	 * @return
 	 * @throws NdIOException
 	 */
-	public NdObjectTypeComposer getComposer(String runtimeTypeName) throws NdIOException {
-		NdObjectTypeComposer composer = composers.computeIfAbsent(runtimeTypeName, name -> {
+	public NdObjectTypeComposer getObjectComposer(String runtimeTypeName) throws NdIOException {
+		NdObjectTypeComposer composer = objectComposers.computeIfAbsent(runtimeTypeName, name -> {
 			NdObjectType nType = codebase.objects.getTypeByRuntimeName(name);
 			try {
-				return new NdObjectTypeComposer(nType, ++typeCode);
+				return new NdObjectTypeComposer(nType, ++objectTypeCode);
+			} 
+			catch (NdBuildException e) {
+				e.printStackTrace();
+				return null;
+			}
+		});
+		if(composer != null) { return composer; }
+		else {
+			throw new NdIOException("failed to build composer");
+		}
+	}
+	
+	
+	
+	/**
+	 * 
+	 * @param type
+	 * @return
+	 * @throws NdIOException
+	 */
+	public NdSerialTypeComposer getSerialComposer(Class<?> type) throws NdIOException {
+		String runtimeName = type.getName();
+		return getSerialComposer(runtimeName);
+	}
+
+	/**
+	 * 
+	 * @param type
+	 * @return
+	 * @throws NdIOException
+	 */
+	public NdSerialTypeComposer getSerialComposer(String runtimeTypeName) throws NdIOException {
+		
+		NdSerialTypeComposer composer = serialComposers.computeIfAbsent(runtimeTypeName, name -> {
+			NdSerialType<?> nType = codebase.serials.getTypeByRuntimeName(name);
+			
+			if(nType == null) {
+				System.err.println("Failed to retrieve the serial type of " + name);
+			}
+			
+			try {
+				return new NdSerialTypeComposer(nType, ++serialTypeCode);
 			} 
 			catch (NdBuildException e) {
 				e.printStackTrace();

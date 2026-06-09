@@ -3,6 +3,7 @@ package com.s8.bohr.io.neodymium.fields;
 import java.io.IOException;
 
 import com.s8.bohr.atom.protocol.BOHR_Properties;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
 import com.s8.meta.api.bytes.ByteInflow;
 
 
@@ -25,7 +26,7 @@ public abstract class NdFieldParser {
 	 * @return
 	 * @throws IOException 
 	 */
-	public abstract NdFieldDelta deserializeDelta(ByteInflow inflow) throws IOException;
+	public abstract NdFieldDelta deserializeDelta(NdInbound inbound, ByteInflow inflow) throws IOException;
 	
 
 	

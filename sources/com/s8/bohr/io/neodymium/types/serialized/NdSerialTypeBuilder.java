@@ -12,7 +12,6 @@ import com.s8.meta.api.annotations.S8ObjectType;
 import com.s8.meta.api.annotations.S8Serial;
 import com.s8.meta.api.annotations.S8SerialType;
 import com.s8.meta.api.exceptions.S8IOException;
-import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 import com.s8.meta.api.serial.S8SerialPrototype;
 import com.s8.meta.api.serial.S8Serializable;
 
@@ -97,7 +96,7 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 
 		// is static ?
 		if(!baseType.isMemberClass() || (baseType.isMemberClass() && Modifier.isStatic(mods))) {
-			if(RepoS8Object.class.isAssignableFrom(baseType)) {
+			if(S8Serializable.class.isAssignableFrom(baseType)) {
 				isBuildable = true;
 			}
 			else if(isVerbose) {
@@ -160,7 +159,7 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 		Class<?>[] subTypes = typeAnnotation.sub();
 		if(subTypes!=null) {
 			for(Class<?> subType : subTypes) {
-				blockBuilder.pushObjectType(subType);
+				blockBuilder.pushSerialType(subType);
 			}
 		}
 		/* </sub-types> */
@@ -172,7 +171,7 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 		Class<?>[] nestedTypes = type.getNestMembers();
 		int nNestedTypes = nestedTypes.length;
 		for(int i=1; i<nNestedTypes; i++) {
-			blockBuilder.pushObjectType(nestedTypes[i]);
+			blockBuilder.pushSerialType(nestedTypes[i]);
 		}
 		/* </nested-types> */
 
@@ -184,7 +183,7 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 		if(superType!=null && superType.isAnnotationPresent(S8ObjectType.class)) {
 
 			// append superclass to type to be built and added to the Mapping
-			blockBuilder.pushObjectType(superType);
+			blockBuilder.pushSerialType(superType);
 
 			// perform extract on supertype
 			crawl(superType, blockBuilder);

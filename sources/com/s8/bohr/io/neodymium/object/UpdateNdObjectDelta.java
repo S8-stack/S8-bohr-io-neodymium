@@ -54,7 +54,7 @@ public class UpdateNdObjectDelta extends NdObjectDelta {
 	public void serialize(NdOutbound outbound, ByteOutflow outflow) throws IOException {
 
 		
-		NdObjectTypeComposer composer = outbound.getComposer(type.getRuntimeName());
+		NdObjectTypeComposer composer = outbound.getObjectComposer(type.getRuntimeName());
 		
 		/*  advertise diff type: publish a create node */
 
@@ -67,7 +67,7 @@ public class UpdateNdObjectDelta extends NdObjectDelta {
 		// produce all diffs
 		for(NdFieldDelta delta : deltas) {
 			int ordinal = delta.getField().ordinal;
-			composer.fieldComposers[ordinal].publish(delta, outflow);
+			composer.fieldComposers[ordinal].publish(delta, outbound, outflow);
 		}
 
 		/* Close node */

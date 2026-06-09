@@ -10,6 +10,8 @@ import java.util.Queue;
 
 import com.s8.bohr.atom.S8Table;
 import com.s8.bohr.atom.protocol.BOHR_Types;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
@@ -259,7 +261,7 @@ public class S8TableNdField extends NdField {
 		public @Override NdField getField() { return S8TableNdField.this; }
 
 		@Override
-		public NdFieldDelta deserializeDelta(ByteInflow inflow) throws IOException {
+		public NdFieldDelta deserializeDelta(NdInbound inbound, ByteInflow inflow) throws IOException {
 			return new S8TableNdFieldDelta(S8TableNdField.this, deserialize(inflow));
 		}
 
@@ -300,7 +302,8 @@ public class S8TableNdField extends NdField {
 		}
 
 		@Override
-		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, NdOutbound outbound, ByteOutflow outflow) throws IOException {
+			declareField(outflow);
 			publishFieldHeader(outflow);
 			S8Table.write(((S8TableNdFieldDelta) delta).table, outflow);
 		}

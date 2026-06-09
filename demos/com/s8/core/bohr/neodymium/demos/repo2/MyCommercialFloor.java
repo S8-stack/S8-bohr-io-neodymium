@@ -18,11 +18,15 @@ import com.s8.meta.api.annotations.S8ObjectType;
 @S8ObjectType(name = "my-commercial-floor")
 public class MyCommercialFloor extends MyFloor {
 
+
+	private @S8Field(name = "picture") MyPicture picture;
+	
 	private @S8Field(name = "elements") List<MyCommercialFloorElement> elements;
 	
 	
 	public MyCommercialFloor() {
 		super();
+		picture = new MyPicture();
 	}
 	
 	

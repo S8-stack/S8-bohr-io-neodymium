@@ -8,7 +8,8 @@ import java.util.Queue;
 
 import com.s8.bohr.atom.protocol.BOHR_Properties;
 import com.s8.bohr.atom.protocol.BOHR_Types;
-import com.s8.bohr.atom.serial.S8SerialUtilities;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
@@ -20,6 +21,7 @@ import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandler;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
+import com.s8.bohr.io.neodymium.types.serialized.NdSerialTypeComposer;
 import com.s8.bohr.io.neodymium.types.structured.BuildScope;
 import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.meta.api.annotations.S8Field;
@@ -28,7 +30,6 @@ import com.s8.meta.api.annotations.S8Setter;
 import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;
-import com.s8.meta.api.exceptions.S8IOException;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 import com.s8.meta.api.serial.S8SerialPrototype;
 import com.s8.meta.api.serial.S8Serializable;
@@ -134,8 +135,8 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 
 
 
-	private S8SerialPrototype<T> deserializer;
-
+	
+	public final Class<?> baseType;
 
 
 	/**
@@ -146,14 +147,7 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 	 */
 	public S8SerializableNdField(int ordinal, NdFieldProperties properties, NdHandler handler) throws NdBuildException {
 		super(ordinal, properties, handler);
-		Class<?> baseType = properties.baseSerialType;
-		try {
-			deserializer = S8SerialUtilities.getPrototype(baseType);
-		} 
-		catch (S8IOException e) {
-			e.printStackTrace();
-			throw new NdBuildException("Failed to build the S8Serizalizable GphField due to  "+e.getMessage() , baseType);
-		}
+		baseType = properties.baseSerialType;
 	}
 
 
@@ -205,14 +199,17 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 	@Override
 	public boolean hasDiff(RepoS8Object base, RepoS8Object update) throws NdIOException {
 		
-		@SuppressWarnings("unchecked")
-		T left = (T) handler.get(base);
+		S8Serializable left = (S8Serializable) handler.get(base);
 		
-		@SuppressWarnings("unchecked")
-		T right = (T) handler.get(update);
+		S8Serializable right = (S8Serializable) handler.get(update);
 		
 		if(left != null && right !=null) {
-			return deserializer.hasDelta(left, right);
+			if(!left.getClass().equals(right.getClass())) {
+				return true;
+			}
+			else {
+				return hasDelta(left.getSerialPrototype(), left, right);	
+			}
 		}
 		else if((left != null && right == null) || (left == null && right != null)) {
 			return true;
@@ -220,6 +217,12 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 		else {
 			return false;
 		}
+	}
+	
+	
+	@SuppressWarnings("unchecked")
+	private static <S extends S8Serializable> boolean hasDelta(S8SerialPrototype<S> proto, Object left, Object right) {
+		return proto.hasDelta((S) left, (S) right);	
 	}
 
 
@@ -280,13 +283,18 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 
 		
 		@Override
-		public NdFieldDelta deserializeDelta(ByteInflow inflow) throws IOException {
-			return new S8SerializableNdFieldDelta<>(S8SerializableNdField.this, deserialize(inflow));
+		public NdFieldDelta deserializeDelta(NdInbound inbound, ByteInflow inflow) throws IOException {
+			return new S8SerializableNdFieldDelta<>(S8SerializableNdField.this, deserialize(inbound, inflow));
 		}
 
-		private S8Serializable deserialize(ByteInflow inflow) throws IOException {
+		private S8Serializable deserialize(NdInbound inbound, ByteInflow inflow) throws IOException {
 			int props = inflow.getUInt8();
 			if(isNonNull(props)) {
+				
+				long code = inflow.getUInt7x();
+				
+				S8SerialPrototype<?> deserializer = inbound.getDeserializerByCode((int) code);
+				
 				return deserializer.deserialize(inflow);
 			}
 			else {
@@ -328,16 +336,31 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 		}
 
 		@Override
-		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
-			publishFieldHeader(outflow);
+		public void publish(NdFieldDelta delta, NdOutbound outbound, ByteOutflow outflow) throws IOException {
 			
 			@SuppressWarnings("unchecked")
 			S8Serializable value = ((S8SerializableNdFieldDelta<T>) delta).value;
+
+			declareField(outflow);
+			
+			
 			if(value != null) {
+				NdSerialTypeComposer composer = outbound.getSerialComposer(value.getClass());
+				
+				composer.declareSerial(outflow);
+			
+				publishFieldHeader(outflow);
+				
+				/* publish properties */
 				outflow.putUInt8(BOHR_Properties.IS_NON_NULL_PROPERTIES_BIT);
+				
+				outflow.putUInt7x(composer.typeCode);
+				
 				value.serialize(outflow);
 			}
 			else {
+				publishFieldHeader(outflow);
+				
 				outflow.putUInt8(0x00);
 			}
 		}

@@ -9,6 +9,8 @@ import java.lang.reflect.Method;
 import java.util.Queue;
 
 import com.s8.bohr.atom.protocol.BOHR_Types;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdField;
@@ -271,7 +273,7 @@ public class InterfaceNdField extends NdField {
 		}
 
 		@Override
-		public NdFieldDelta deserializeDelta(ByteInflow inflow) throws IOException {
+		public NdFieldDelta deserializeDelta(NdInbound inbound, ByteInflow inflow) throws IOException {
 			return new InterfaceNdFieldDelta(InterfaceNdField.this, inflow.getStringUTF8());
 		}
 	}
@@ -313,7 +315,8 @@ public class InterfaceNdField extends NdField {
 
 		
 		@Override
-		public void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
+		public void publish(NdFieldDelta delta, NdOutbound outbound, ByteOutflow outflow) throws IOException {
+			declareField(outflow);
 			publishFieldHeader(outflow);
 			outflow.putStringUTF8(((InterfaceNdFieldDelta) delta).index);
 		}

@@ -3,6 +3,7 @@ package com.s8.bohr.io.neodymium.fields;
 import java.io.IOException;
 
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
+import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.meta.api.bytes.ByteOutflow;
 
 
@@ -40,21 +41,11 @@ public abstract class NdFieldComposer {
 	 * @param outflow
 	 * @throws IOException
 	 */
-	public abstract void publish(NdFieldDelta delta, ByteOutflow outflow) throws IOException;
+	public abstract void publish(NdFieldDelta delta, NdOutbound outbound, ByteOutflow outflow) throws IOException;
 
 
-
-
-
-
-	/**
-	 * 
-	 * @param object
-	 * @param outflowCode
-	 * @param outflow
-	 * @throws IOException
-	 */
-	public void publishFieldHeader(ByteOutflow outflow) throws IOException {
+	
+	public void declareField(ByteOutflow outflow) throws IOException {
 		if(isFieldUndeclared) {
 
 			// advertise transmission
@@ -71,8 +62,20 @@ public abstract class NdFieldComposer {
 
 			isFieldUndeclared = false;
 		}
+	}
 
 
+
+
+	/**
+	 * 
+	 * @param object
+	 * @param outflowCode
+	 * @param outflow
+	 * @throws IOException
+	 */
+	public void publishFieldHeader(ByteOutflow outflow) throws IOException {
+		
 		// advertise transmission
 		outflow.putUInt8(BOHR_Keywords.SET_VALUE);
 

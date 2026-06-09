@@ -29,9 +29,11 @@ import com.s8.bohr.io.neodymium.object.CreateNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.ExposeNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.RemoveNdObjectDelta;
 import com.s8.bohr.io.neodymium.object.UpdateNdObjectDelta;
+import com.s8.bohr.io.neodymium.types.serialized.NdSerialType;
 import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
 import com.s8.bohr.io.neodymium.types.structured.NdObjectTypeParser;
 import com.s8.meta.api.bytes.ByteInflow;
+import com.s8.meta.api.serial.S8SerialPrototype;
 
 
 /**
@@ -60,7 +62,10 @@ public class NdInbound {
 	/**
 	 * 
 	 */
-	private final Map<Long, NdObjectTypeParser> mapByCode;
+	private final Map<Long, S8SerialPrototype<?>> serialTypeCodes;
+
+
+	private final Map<Long, NdObjectTypeParser> objectTypeCodes;
 
 
 
@@ -79,7 +84,8 @@ public class NdInbound {
 	public NdInbound(NdCodebase codebase) {
 		super();
 		this.codebase = codebase;
-		mapByCode = new HashMap<Long, NdObjectTypeParser>();
+		serialTypeCodes = new HashMap<>();
+		objectTypeCodes = new HashMap<>();
 	}
 
 
@@ -134,9 +140,9 @@ public class NdInbound {
 		long typeCode = inflow.getUInt7x();
 
 		/* check that this type code has not already been assigned */
-		if(mapByCode.containsKey(typeCode)) {
+		if(objectTypeCodes.containsKey(typeCode)) {
 			throw new NdIOException("A type has already defined for code: "+typeCode+"->"+typeName
-					+". See "+mapByCode.get(typeCode).print(typeCode));
+					+". See "+objectTypeCodes.get(typeCode).print(typeCode));
 		}
 		
 		/* find corresponding type */
@@ -149,10 +155,37 @@ public class NdInbound {
 		NdObjectTypeParser typeParser = new NdObjectTypeParser(type);
 
 		/* store this typeInflow for later use */
-		mapByCode.put(typeCode, typeParser);
+		objectTypeCodes.put(typeCode, typeParser);
 		//typeInflowsByClass.put(type.getRuntimeName(), typeInflow);
 
 		return typeParser;
+	}
+	
+
+
+	public void declareSerialType(ByteInflow inflow) throws IOException {
+
+		/* declare type */
+		String typeFrozenName = inflow.getStringUTF8();
+		
+		/* type code */
+		long typeCode = inflow.getUInt7x();
+		
+		/* check that this type code has not already been assigned */
+		if(serialTypeCodes.containsKey(typeCode)) {
+			throw new NdIOException("A type has already defined for code: "+typeCode+"->"+typeFrozenName
+					+". See "+objectTypeCodes.get(typeCode).print(typeCode));
+		}
+		
+		/* find corresponding type */
+		NdSerialType<?> type = codebase.serials.getTypeByFrozenName(typeFrozenName);
+		if(type == null) {
+			throw new NdIOException("Failed to find type for name: "+typeFrozenName);
+		}
+
+		
+		/* store this typeInflow for later use */
+		serialTypeCodes.put(typeCode, type.prototype);
 	}
 
 
@@ -162,8 +195,23 @@ public class NdInbound {
 	 * @return
 	 * @throws NdIOException
 	 */
-	public NdObjectTypeParser getTypeParserByCode(long code) throws NdIOException {
-		NdObjectTypeParser typeParser = mapByCode.get(code);
+	public S8SerialPrototype<?> getDeserializerByCode(long code) throws NdIOException {
+		S8SerialPrototype<?> prototype = serialTypeCodes.get(code);
+		if(prototype == null) {
+			throw new NdIOException("Failed to find typeInflow for code: "+Long.toHexString(code));
+		}
+		return prototype;
+	}	
+	
+	
+	/**
+	 * 
+	 * @param code
+	 * @return
+	 * @throws NdIOException
+	 */
+	public NdObjectTypeParser getObjectTypeParserByCode(long code) throws NdIOException {
+		NdObjectTypeParser typeParser = objectTypeCodes.get(code);
 		if(typeParser == null) {
 			throw new NdIOException("Failed to find typeInflow for code: "+Long.toHexString(code));
 		}
@@ -230,7 +278,7 @@ public class NdInbound {
 		public void onFieldValueChange(NdFieldParser parser, ByteInflow inflow) throws IOException {
 
 			/* read value */
-			deltas.add(parser.deserializeDelta(inflow));
+			deltas.add(parser.deserializeDelta(NdInbound.this, inflow));
 		}
 
 	}
@@ -261,7 +309,7 @@ public class NdInbound {
 		
 		long typeCode = inflow.getUInt7x();
 		
-		NdObjectTypeParser typeParser = getTypeParserByCode(typeCode);
+		NdObjectTypeParser typeParser = getObjectTypeParserByCode(typeCode);
 		
 		String index = inflow.getStringUTF8();
 		
@@ -274,7 +322,7 @@ public class NdInbound {
 		N6ObjectListener objectListener = new N6ObjectListener(objectDelta.deltas);
 
 		// type parser
-		typeParser.parse(inflow, objectListener);
+		typeParser.parse(this, inflow, objectListener);
 
 		delta.objectDeltas.add(objectDelta);
 	}
@@ -300,7 +348,7 @@ public class NdInbound {
 		N6ObjectListener objectListener = new N6ObjectListener(objectDelta.deltas);
 		
 		// type parser
-		typeParser.parse(inflow, objectListener);
+		typeParser.parse(this, inflow, objectListener);
 		
 		/* append */
 		delta.appendObjectDelta(objectDelta);
@@ -337,5 +385,7 @@ public class NdInbound {
 
 		delta.appendObjectDelta(new RemoveNdObjectDelta(index));
 	}
+
+
 
 }
