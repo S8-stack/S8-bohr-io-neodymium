@@ -178,12 +178,6 @@ public class FloatNdField extends PrimitiveNdField {
 			return FloatNdField.this;
 		}
 
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, handler.getFloat(object));
-		}
-
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			serialize(outflow, ((FloatNdFieldDelta) delta).value);

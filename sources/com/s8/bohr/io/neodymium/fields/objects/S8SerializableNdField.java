@@ -325,18 +325,6 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 		}
 
 		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			S8Serializable value = (S8Serializable) handler.get(object);
-			if(value != null) {
-				outflow.putUInt8(BOHR_Properties.IS_NON_NULL_PROPERTIES_BIT);
-				value.serialize(outflow);
-			}
-			else {
-				outflow.putUInt8(0x00);
-			}
-		}
-
-		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			@SuppressWarnings("unchecked")
 			S8Serializable value = ((S8SerializableNdFieldDelta<T>) delta).value;

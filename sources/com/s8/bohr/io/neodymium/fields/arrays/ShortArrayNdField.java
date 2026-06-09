@@ -306,11 +306,6 @@ public class ShortArrayNdField extends PrimitiveArrayNdField {
 			return ShortArrayNdField.this;
 		}
 
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, (short[]) handler.get(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

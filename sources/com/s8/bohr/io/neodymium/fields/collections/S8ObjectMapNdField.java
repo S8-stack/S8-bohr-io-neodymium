@@ -1,5 +1,7 @@
 package com.s8.bohr.io.neodymium.fields.collections;
 
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
 import java.io.IOException;
 import java.io.Writer;
 import java.lang.reflect.Field;
@@ -9,7 +11,6 @@ import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Queue;
 
 import com.s8.bohr.atom.protocol.BOHR_Types;
@@ -33,10 +34,6 @@ import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
-
-
-
-import static com.s8.bohr.io.neodymium.NdUtils.id;
 
 
 /**
@@ -519,38 +516,13 @@ public class S8ObjectMapNdField<T extends RepoS8Object> extends CollectionNdFiel
 			outflow.putByteArray(SIGNATURE);
 		}
 
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			@SuppressWarnings("unchecked")
-			Map<String, T> map = (Map<String, T>) handler.get(object);
-
-			if (map != null) {
-				Object[] entries = map.entrySet().toArray(n -> new Object[n]);
-				int length = entries.length;
-
-				outflow.putUInt7x(length);
-				for (int i = 0; i < length; i++) {
-					@SuppressWarnings("unchecked")
-					Entry<String, T> entry = (Entry<String, T>) entries[i];
-
-					/* key */
-					outflow.putStringUTF8(entry.getKey());
-
-					/* value */
-					T itemObject = entry.getValue();
-					outflow.putStringUTF8(itemObject != null ? id(itemObject) : null);
-				}
-			} else {
-				// advertise NULL
-				outflow.putUInt7x(-1);
-			}
-		}
-
+		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			serialize(outflow, (S8ObjectMapNdFieldDelta<?>) delta);
 		}
 
+		
 		public void serialize(ByteOutflow outflow, S8ObjectMapNdFieldDelta<?> delta) throws IOException {
 			if (delta.itemIdentifiers != null) {
 				String[] keys = delta.itemKeys;

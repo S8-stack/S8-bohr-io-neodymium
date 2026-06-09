@@ -331,12 +331,6 @@ public class IntegerArrayNdField extends PrimitiveArrayNdField {
 		public IntegerArrayNdField getField() {
 			return IntegerArrayNdField.this;
 		}
-
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, (int[]) handler.get(object));
-		}
 		
 
 		@Override

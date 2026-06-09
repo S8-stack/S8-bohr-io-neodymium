@@ -256,11 +256,6 @@ public class BooleanArrayNdField extends PrimitiveArrayNdField {
 			return BooleanArrayNdField.this;
 		}
 
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, (boolean[]) handler.get(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

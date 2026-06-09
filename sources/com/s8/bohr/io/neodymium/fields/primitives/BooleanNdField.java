@@ -173,11 +173,6 @@ public class BooleanNdField extends PrimitiveNdField {
 		public void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.BOOL8);
 		}
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			outflow.putBool8(handler.getBoolean(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

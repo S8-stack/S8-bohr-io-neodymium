@@ -203,12 +203,6 @@ public class ShortNdField extends PrimitiveNdField {
 		public ShortNdField getField() {
 			return ShortNdField.this;
 		}
-
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, handler.getShort(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

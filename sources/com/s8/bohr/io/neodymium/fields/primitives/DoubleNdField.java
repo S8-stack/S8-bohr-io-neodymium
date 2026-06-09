@@ -186,12 +186,6 @@ public class DoubleNdField extends PrimitiveNdField {
 		public DoubleNdField getField() {
 			return DoubleNdField.this;
 		}
-
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, handler.getDouble(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

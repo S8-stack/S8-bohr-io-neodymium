@@ -346,10 +346,6 @@ public class LongArrayNdField extends PrimitiveArrayNdField {
 
 		public @Override LongArrayNdField getField() { return LongArrayNdField.this; }
 
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, (long[]) handler.get(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

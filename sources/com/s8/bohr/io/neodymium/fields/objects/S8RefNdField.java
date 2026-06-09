@@ -316,12 +316,6 @@ public class S8RefNdField extends NdField {
 		}
 
 		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			NdRef<?> value = (NdRef<?>) handler.get(object);
-			NdRef.write(value, outflow);
-		}
-
-		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			NdRef<?> value = ((S8RefNdFieldDelta) delta).ref;
 			NdRef.write(value, outflow);

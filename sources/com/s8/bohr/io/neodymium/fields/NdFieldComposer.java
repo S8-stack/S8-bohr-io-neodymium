@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.meta.api.bytes.ByteOutflow;
-import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 /**
@@ -32,14 +31,6 @@ public abstract class NdFieldComposer {
 		this.code = code;
 		this.isFieldUndeclared = true;
 	}
-
-	/*
-	 * public void write(S8Object object, ByteOutflow outflow) throws
-	 * S8ObjectIOException {
-	 * 
-	 * }
-	 */
-	public abstract void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException;
 
 
 
@@ -104,17 +95,6 @@ public abstract class NdFieldComposer {
 	public abstract void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException;
 
 	
-	/**
-	 * 
-	 * @param object
-	 * @param outflow
-	 * @throws IOException
-	 */
-	public void compose(RepoS8Object object, ByteOutflow outflow) throws IOException {
-		publishFieldHeader(outflow);
-		composeValue(object, outflow);
-	}
-
 	
 	/**
 	 * 

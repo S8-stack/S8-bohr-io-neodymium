@@ -303,12 +303,6 @@ public class EnumNdField extends NdField {
 		public EnumNdField getField() {
 			return EnumNdField.this;
 		}
-
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, handler.get(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

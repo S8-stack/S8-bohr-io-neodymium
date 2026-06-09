@@ -31,4 +31,7 @@ public abstract class NdFieldDelta {
 	
 	
 	public abstract NdField getField();
+	
+	
+
 }

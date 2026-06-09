@@ -300,12 +300,6 @@ public class S8TableNdField extends NdField {
 		}
 
 		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			S8Table<?> value = (S8Table<?>) handler.get(object);
-			S8Table.write(value, outflow);
-		}
-
-		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			S8Table.write(((S8TableNdFieldDelta) delta).table, outflow);
 		}

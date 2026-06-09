@@ -231,12 +231,6 @@ public class LongNdField extends PrimitiveNdField {
 		public LongNdField getField() {
 			return LongNdField.this;
 		}
-
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, handler.getLong(object));
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

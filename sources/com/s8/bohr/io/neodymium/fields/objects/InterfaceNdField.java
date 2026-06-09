@@ -1,5 +1,7 @@
 package com.s8.bohr.io.neodymium.fields.objects;
 
+import static com.s8.bohr.io.neodymium.NdUtils.id;
+
 import java.io.IOException;
 import java.io.Writer;
 import java.lang.reflect.Field;
@@ -27,10 +29,6 @@ import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.bytes.MemoryFootprint;
 import com.s8.meta.api.flow.repository.objects.RepoS8Object;
-
-
-
-import static com.s8.bohr.io.neodymium.NdUtils.id;
 
 
 /**
@@ -304,16 +302,12 @@ public class InterfaceNdField extends NdField {
 			return InterfaceNdField.this;
 		}
 
+
 		@Override
 		public void publishFlowEncoding(ByteOutflow outflow) throws IOException {
 			outflow.putUInt8(BOHR_Types.S8OBJECT);
 		}
 
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			RepoS8Object value = (RepoS8Object) handler.get(object);
-			outflow.putStringUTF8(value != null ? id(value) : null);
-		}
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

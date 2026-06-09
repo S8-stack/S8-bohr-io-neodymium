@@ -194,11 +194,6 @@ public class StringNdField extends PrimitiveNdField {
 		}
 
 		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			outflow.putStringUTF8(handler.getString(object));
-		}
-
-		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			outflow.putStringUTF8(((StringNdFieldDelta) delta).value);	
 		}

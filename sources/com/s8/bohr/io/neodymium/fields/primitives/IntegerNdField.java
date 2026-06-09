@@ -215,12 +215,6 @@ public class IntegerNdField extends PrimitiveNdField {
 			return IntegerNdField.this;
 		}
 
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, handler.getInteger(object));
-		}
-
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			serialize(outflow, ((IntegerNdFieldDelta) delta).value);

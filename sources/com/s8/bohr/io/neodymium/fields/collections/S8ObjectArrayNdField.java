@@ -404,25 +404,6 @@ public class S8ObjectArrayNdField extends CollectionNdField {
 			outflow.putByteArray(SIGNATURE);
 		}
 
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-
-			// array
-			RepoS8Object[] array = (RepoS8Object[]) handler.get(object);
-			if(array!=null) {
-				int length = array.length;
-				outflow.putUInt7x(length);
-				for(int i=0; i<length; i++) {
-					RepoS8Object itemObject = array[i];
-					outflow.putStringUTF8(itemObject != null ? id(itemObject) : null);
-				}
-			}
-			else {
-				// advertise NULL
-				outflow.putUInt7x(-1);
-			}
-		}
-
 
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

@@ -258,17 +258,12 @@ public class StringArrayNdField extends PrimitiveArrayNdField {
 			outflow.putUInt8(BOHR_Types.STRING_UTF8);
 		}
 		
+		
 		@Override
 		public StringArrayNdField getField() {
 			return StringArrayNdField.this;
 		}
 
-
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, (String[]) handler.get(object));
-		}
-		
 		
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {

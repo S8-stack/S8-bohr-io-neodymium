@@ -276,11 +276,6 @@ public class FloatArrayNdField extends PrimitiveArrayNdField {
 
 
 		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			serialize(outflow, (float[]) handler.get(object));
-		}
-
-		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
 			serialize(outflow, ((FloatArrayNdFieldDelta) delta).value);
 		}

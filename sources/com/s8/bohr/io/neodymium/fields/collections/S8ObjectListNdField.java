@@ -520,27 +520,6 @@ public class S8ObjectListNdField<T extends RepoS8Object> extends CollectionNdFie
 			outflow.putByteArray(SIGNATURE);
 		}
 
-		@Override
-		public void composeValue(RepoS8Object object, ByteOutflow outflow) throws IOException {
-			@SuppressWarnings("unchecked")
-			List<T> list = (List<T>) handler.get(object);
-
-			if(list!=null) {
-
-				int length = list.size();
-
-				outflow.putUInt7x(length);
-				for(int i=0; i<length; i++) {
-					T itemObject = list.get(i);
-					outflow.putStringUTF8(itemObject!=null ? id(itemObject) : null);
-				}
-			}
-			else {
-				// advertise NULL
-				outflow.putUInt7x(-1);
-			}
-		}
-
 
 		@Override
 		public void publishValue(NdFieldDelta delta, ByteOutflow outflow) throws IOException {
