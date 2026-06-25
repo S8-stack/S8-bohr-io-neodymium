@@ -69,6 +69,9 @@ public class NdSerialTypeComposer {
 	 */
 	public NdSerialTypeComposer(NdSerialType<?> type, long typeCode) throws NdBuildException {
 		super();
+		if(type == null) { 
+			throw new NdBuildException("Type is null"); 
+		}
 		this.type = type;
 		this.typeCode = typeCode;
 	}
