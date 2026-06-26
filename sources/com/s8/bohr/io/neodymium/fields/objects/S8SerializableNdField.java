@@ -174,7 +174,7 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 		S8Serializable value = (S8Serializable) handler.get(object);
 		if(value!=null) {
 			weight.reportInstance();
-			weight.reportBytes(value.computeFootprint());	
+			weight.reportBytes(value.bytecount());	
 		}
 	}
 
@@ -291,11 +291,13 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 			int props = inflow.getUInt8();
 			if(isNonNull(props)) {
 				
-				long code = inflow.getUInt7x();
+				long typeCode = inflow.getUInt7x();
 				
-				S8SerialPrototype<?> deserializer = inbound.getDeserializerByCode((int) code);
+				long bytecount = inflow.getUInt7x();
 				
-				return deserializer.deserialize(inflow);
+				S8SerialPrototype<?> deserializer = inbound.getDeserializerByCode((int) typeCode);
+				
+				return deserializer.deserialize(inflow, bytecount);
 			}
 			else {
 				return null;
@@ -354,7 +356,11 @@ public class S8SerializableNdField<T extends S8Serializable> extends NdField {
 				/* publish properties */
 				outflow.putUInt8(BOHR_Properties.IS_NON_NULL_PROPERTIES_BIT);
 				
+				/* publish type code */
 				outflow.putUInt7x(composer.typeCode);
+				
+				/* publish byte count */
+				outflow.putUInt7x(value.bytecount());
 				
 				value.serialize(outflow);
 			}

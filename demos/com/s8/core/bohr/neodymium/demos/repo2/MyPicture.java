@@ -29,9 +29,13 @@ public class MyPicture implements S8Serializable {
 		}
 		
 		@Override
-		public MyPicture deserialize(ByteInflow inflow) throws IOException {
+		public MyPicture deserialize(ByteInflow inflow, long bytecount) throws IOException {
+			if(bytecount != 8*4) { throw new IOException("Wrong payload size"); }
 			return new MyPicture(inflow.getFloat64(), inflow.getFloat64(), inflow.getFloat64(), inflow.getFloat64());
 		}
+
+		@Override
+		public String getFrontType() { return null; }
 	};
 	
 	
@@ -73,7 +77,7 @@ public class MyPicture implements S8Serializable {
 	}
 
 	@Override
-	public long computeFootprint() {
+	public long bytecount() {
 		return 8 * 4;
 	}
 

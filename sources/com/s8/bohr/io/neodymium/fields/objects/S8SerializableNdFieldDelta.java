@@ -47,7 +47,7 @@ public class S8SerializableNdFieldDelta<T extends S8Serializable> extends NdFiel
 	public void computeFootprint(MemoryFootprint weight) {
 		if(value!=null) {
 			weight.reportInstance();
-			weight.reportBytes(value.computeFootprint());	
+			weight.reportBytes(value.bytecount());	
 		}
 	}
 
