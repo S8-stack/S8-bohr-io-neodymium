@@ -83,6 +83,7 @@ public class Group<T extends NdType> {
 	public T getTypeByRuntimeName(String name) {
 		return typesByRuntimeName.get(name);
 	}
+		
 	
 	/**
 	 * (Runtime side)

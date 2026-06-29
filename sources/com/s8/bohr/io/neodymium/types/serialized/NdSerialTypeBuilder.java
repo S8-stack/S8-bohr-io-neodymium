@@ -1,8 +1,6 @@
 package com.s8.bohr.io.neodymium.types.serialized;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
 import com.s8.bohr.io.neodymium.codebase.NdSweepBuilder;
@@ -93,24 +91,28 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 		 * Determine if abstract
 		 */
 
-
-		// is static ?
 		if(!Modifier.isAbstract(mods)) {
+		
+			// is static ?
 			if(!baseType.isMemberClass() || (baseType.isMemberClass() && Modifier.isStatic(mods))) {
-				if(S8Serializable.class.isAssignableFrom(baseType)) {
+			
+				if(S8Serializable.class.isAssignableFrom(baseType) && hasPrototype()) {
 					isBuildable = true;
 				}
-				else if(isVerbose) {
-					System.out.println("Type "+baseType+" is not a valid subType for S8Serializable");
+				else {
+					if(isVerbose) { System.out.println("Type "+baseType+" is not a valid subType for S8Serializable"); }
 				}
 			}
-			else if(isVerbose) {
-				System.out.println("Type "+baseType+" rejected as not static");
+			else {
+				if(isVerbose) { System.out.println("Type "+baseType+" rejected as not static"); }
 			}
 		}
 		else {
-			isBuildable = false;
+			if(isVerbose) { System.out.println("Type "+baseType+" rejected as not instantiable"); }
 		}
+
+		
+
 
 	}
 
@@ -234,6 +236,18 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 	}
 
 
+	public boolean hasPrototype() {
+		for(Field field : baseType.getFields()){
+			if(field.isAnnotationPresent(S8Serial.class)) {
+				int modifiers = field.getModifiers();
+				if(Modifier.isStatic(modifiers) && field.getType().equals(S8SerialPrototype.class)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 
 	@SuppressWarnings("unchecked")
 	public static <T extends S8Serializable> S8SerialPrototype<T> getPrototype(Class<?> c) throws S8IOException{
@@ -268,29 +282,6 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 		}
 		/* </fields> */
 
-		/* <methods> */
-		for(Method method : c.getMethods()){
-
-			if(method.isAnnotationPresent(S8Serial.class)) {
-				int modifiers = method.getModifiers();
-				if(!Modifier.isStatic(modifiers)) {
-					throw new S8IOException("S8Serial prototype method MUST be a static field");
-				}
-				if(!method.getReturnType().equals(S8SerialPrototype.class)) {
-					throw new S8IOException("S8Serial prototype gen method MUST return an S8SerialPrototype");
-				}
-				try {
-					return (S8SerialPrototype<T>) method.invoke(null, new Object[0]);
-				} 
-				catch (IllegalArgumentException | IllegalAccessException | InvocationTargetException e) {
-					throw new S8IOException("Failed to retrieve S8Serial prototype due to: "+e.getMessage());
-				}
-			}
-		}
-		/* </methods> */
-
-
-
 		throw new S8IOException("Failed to find the deserializer for class: "+c);
 	}
 
@@ -320,6 +311,12 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 		if(!isBuildable) {
 			throw new NdBuildException("This type is not buildable");
 		}
+
+
+		if(typeAnnotation.sub() == null || typeAnnotation.sub().length > 0) {
+			throw new NdBuildException("A buildable is a terminal leaf, and therefore MUST not admit subTypes", baseType);
+		}
+
 
 		// generate type
 		NdSerialType<T> type = new NdSerialType<>(baseType);

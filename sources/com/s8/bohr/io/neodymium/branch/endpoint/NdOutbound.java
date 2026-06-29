@@ -85,16 +85,6 @@ public class NdOutbound {
 	
 	
 	
-	/**
-	 * 
-	 * @param type
-	 * @return
-	 * @throws NdIOException
-	 */
-	public NdSerialTypeComposer getSerialComposer(Class<?> type) throws NdIOException {
-		String runtimeName = type.getName();
-		return getSerialComposer(runtimeName);
-	}
 
 	/**
 	 * 
@@ -102,10 +92,10 @@ public class NdOutbound {
 	 * @return
 	 * @throws NdIOException
 	 */
-	public NdSerialTypeComposer getSerialComposer(String runtimeTypeName) throws NdIOException {
-		
+	public NdSerialTypeComposer getSerialComposer(Class<?> runtimeClass) throws NdIOException {
+		String runtimeTypeName = runtimeClass.getName();
 		NdSerialTypeComposer composer = serialComposers.computeIfAbsent(runtimeTypeName, name -> {
-			NdSerialType<?> nType = codebase.serials.getTypeByRuntimeName(name);
+			NdSerialType<?> nType = codebase.serials.getTypeByRuntimeName(runtimeTypeName);
 			
 			if(nType == null) {
 				System.err.println("Failed to retrieve the serial type of " + name);
