@@ -2,12 +2,12 @@ package com.s8.core.bohr.neodymium.demos.repo2;
 
 import java.io.IOException;
 
-import com.s8.meta.api.annotations.S8Serial;
-import com.s8.meta.api.annotations.S8SerialType;
-import com.s8.meta.api.bytes.ByteInflow;
-import com.s8.meta.api.bytes.ByteOutflow;
-import com.s8.meta.api.serial.S8SerialPrototype;
-import com.s8.meta.api.serial.S8Serializable;
+import com.s8.api.annotations.S8Serial;
+import com.s8.api.annotations.S8SerialType;
+import com.s8.api.bytes.ByteInflow;
+import com.s8.api.bytes.ByteOutflow;
+import com.s8.api.serial.S8SerialPrototype;
+import com.s8.api.serial.S8Serializable;
 
 
 @S8SerialType(name = "com.s8.core.bohr.neodymium.demos.repo2.MyPicture")

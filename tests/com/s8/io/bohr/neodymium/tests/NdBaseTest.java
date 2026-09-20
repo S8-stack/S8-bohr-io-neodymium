@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.nio.file.Path;
 
+import com.s8.api.bytes.ByteInflow;
 import com.s8.base.io.bytes.linked.LinkedByteInflow;
 import com.s8.base.io.bytes.linked.LinkedByteOutflow;
 import com.s8.base.io.bytes.linked.LinkedBytes;
@@ -13,7 +14,6 @@ import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
 import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
-import com.s8.meta.api.bytes.ByteInflow;
 
 public class NdBaseTest {
 	

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 
+import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.base.io.bytes.base64.Base64IdGenerator;
 import com.s8.bohr.io.neodymium.NdConstants;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
@@ -18,7 +19,6 @@ import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.object.NdVertex;
 import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
 import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
-import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 /**

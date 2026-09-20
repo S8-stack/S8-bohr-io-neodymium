@@ -1,7 +1,7 @@
 package com.s8.bohr.io.neodymium;
 
+import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.io.neodymium.object.NdVertex;
-import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 /**

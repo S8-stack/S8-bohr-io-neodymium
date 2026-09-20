@@ -3,8 +3,8 @@ package com.s8.core.bohr.neodymium.demos.repo2;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.s8.meta.api.annotations.S8Field;
-import com.s8.meta.api.annotations.S8ObjectType;
+import com.s8.api.annotations.S8Field;
+import com.s8.api.annotations.S8ObjectType;
 
 
 /**

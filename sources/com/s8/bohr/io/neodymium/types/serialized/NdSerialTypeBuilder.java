@@ -3,15 +3,15 @@ package com.s8.bohr.io.neodymium.types.serialized;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
+import com.s8.api.annotations.S8ObjectType;
+import com.s8.api.annotations.S8Serial;
+import com.s8.api.annotations.S8SerialType;
+import com.s8.api.exceptions.S8IOException;
+import com.s8.api.serial.S8SerialPrototype;
+import com.s8.api.serial.S8Serializable;
 import com.s8.bohr.io.neodymium.codebase.NdSweepBuilder;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.types.NdTypeBuilder;
-import com.s8.meta.api.annotations.S8ObjectType;
-import com.s8.meta.api.annotations.S8Serial;
-import com.s8.meta.api.annotations.S8SerialType;
-import com.s8.meta.api.exceptions.S8IOException;
-import com.s8.meta.api.serial.S8SerialPrototype;
-import com.s8.meta.api.serial.S8Serializable;
 
 /**
  * 

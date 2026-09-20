@@ -4,11 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
+import com.s8.api.flow.repository.objects.S8BranchMetadata;
+import com.s8.api.flow.repository.objects.S8RepositoryMetadata;
 import com.s8.base.io.json.JSON_Field;
 import com.s8.base.io.json.JSON_Type;
 import com.s8.bohr.io.neodymium.branch.NdBranchMetadata;
-import com.s8.meta.api.flow.repository.objects.S8BranchMetadata;
-import com.s8.meta.api.flow.repository.objects.S8RepositoryMetadata;
 
 @JSON_Type(name = "MgRepositoryMetadata")
 public class NdRepositoryMetadata implements S8RepositoryMetadata {

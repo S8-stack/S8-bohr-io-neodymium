@@ -3,6 +3,7 @@ package com.s8.io.bohr.neodymium.tests;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 
+import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.base.io.bytes.linked.LinkedByteInflow;
 import com.s8.base.io.bytes.linked.LinkedByteOutflow;
 import com.s8.bohr.io.neodymium.branch.NdBranch;
@@ -12,7 +13,6 @@ import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.core.bohr.neodymium.demos.repo2.MyBuilding;
-import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 public class NdTest02 {
 	

@@ -8,6 +8,13 @@ import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.Queue;
 
+import com.s8.api.annotations.S8Field;
+import com.s8.api.annotations.S8Getter;
+import com.s8.api.annotations.S8Setter;
+import com.s8.api.bytes.ByteInflow;
+import com.s8.api.bytes.ByteOutflow;
+import com.s8.api.bytes.MemoryFootprint;
+import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.atom.S8Table;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
@@ -25,13 +32,6 @@ import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
 import com.s8.bohr.io.neodymium.properties.NdFieldProperties;
 import com.s8.bohr.io.neodymium.types.structured.BuildScope;
 import com.s8.bohr.io.neodymium.types.structured.GraphCrawler;
-import com.s8.meta.api.annotations.S8Field;
-import com.s8.meta.api.annotations.S8Getter;
-import com.s8.meta.api.annotations.S8Setter;
-import com.s8.meta.api.bytes.ByteInflow;
-import com.s8.meta.api.bytes.ByteOutflow;
-import com.s8.meta.api.bytes.MemoryFootprint;
-import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 

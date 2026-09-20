@@ -1,12 +1,12 @@
 package com.s8.bohr.io.neodymium.properties;
 
+import com.s8.api.annotations.S8Field;
+import com.s8.api.annotations.S8Getter;
+import com.s8.api.annotations.S8Setter;
+import com.s8.api.exceptions.S8BuildException;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdFieldPrototype;
 import com.s8.bohr.io.neodymium.handlers.NdHandlerType;
-import com.s8.meta.api.annotations.S8Field;
-import com.s8.meta.api.annotations.S8Getter;
-import com.s8.meta.api.annotations.S8Setter;
-import com.s8.meta.api.exceptions.S8BuildException;
 
 
 /**

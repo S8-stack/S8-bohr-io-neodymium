@@ -7,6 +7,7 @@ import java.nio.file.OpenOption;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 
+import com.s8.api.bytes.ByteInflow;
 import com.s8.base.io.bytes.linked.LinkedByteInflow;
 import com.s8.base.io.bytes.linked.LinkedByteOutflow;
 import com.s8.base.io.bytes.linked.LinkedBytes;
@@ -20,7 +21,6 @@ import com.s8.bohr.io.neodymium.branch.endpoint.NdInbound;
 import com.s8.bohr.io.neodymium.branch.endpoint.NdOutbound;
 import com.s8.bohr.io.neodymium.codebase.NdCodebase;
 import com.s8.bohr.io.neodymium.repository.NdRepositoryMetadata;
-import com.s8.meta.api.bytes.ByteInflow;
 
 /**
  * 

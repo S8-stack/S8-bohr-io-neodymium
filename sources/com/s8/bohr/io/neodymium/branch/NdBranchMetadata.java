@@ -1,8 +1,8 @@
 package com.s8.bohr.io.neodymium.branch;
 
+import com.s8.api.flow.repository.objects.S8BranchMetadata;
 import com.s8.base.io.json.JSON_Field;
 import com.s8.base.io.json.JSON_Type;
-import com.s8.meta.api.flow.repository.objects.S8BranchMetadata;
 
 /**
  * 

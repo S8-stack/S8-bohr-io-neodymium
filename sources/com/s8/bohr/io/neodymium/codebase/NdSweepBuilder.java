@@ -3,6 +3,8 @@ package com.s8.bohr.io.neodymium.codebase;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
+import com.s8.api.annotations.S8ObjectType;
+import com.s8.api.annotations.S8SerialType;
 import com.s8.bohr.io.neodymium.exceptions.NdBuildException;
 import com.s8.bohr.io.neodymium.fields.NdFieldFactory;
 import com.s8.bohr.io.neodymium.types.NdTypeBuilder;
@@ -10,8 +12,6 @@ import com.s8.bohr.io.neodymium.types.serialized.NdSerialType;
 import com.s8.bohr.io.neodymium.types.serialized.NdSerialTypeBuilder;
 import com.s8.bohr.io.neodymium.types.structured.NdObjectType;
 import com.s8.bohr.io.neodymium.types.structured.NdObjectTypeBuilder;
-import com.s8.meta.api.annotations.S8ObjectType;
-import com.s8.meta.api.annotations.S8SerialType;
 
 
 /**

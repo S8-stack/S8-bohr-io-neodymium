@@ -1,10 +1,10 @@
 package com.s8.bohr.io.neodymium.fields.primitives;
 
+import com.s8.api.bytes.MemoryFootprint;
+import com.s8.api.flow.repository.objects.RepoS8Object;
 import com.s8.bohr.io.neodymium.exceptions.NdIOException;
 import com.s8.bohr.io.neodymium.fields.NdFieldDelta;
 import com.s8.bohr.io.neodymium.types.structured.BuildScope;
-import com.s8.meta.api.bytes.MemoryFootprint;
-import com.s8.meta.api.flow.repository.objects.RepoS8Object;
 
 
 /**

@@ -1,9 +1,9 @@
 package com.s8.bohr.io.neodymium.types.serialized;
 
 
+import com.s8.api.serial.S8SerialPrototype;
+import com.s8.api.serial.S8Serializable;
 import com.s8.bohr.io.neodymium.types.NdType;
-import com.s8.meta.api.serial.S8SerialPrototype;
-import com.s8.meta.api.serial.S8Serializable;
 
 
 /**
