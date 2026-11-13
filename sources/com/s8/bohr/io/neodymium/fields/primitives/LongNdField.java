@@ -129,7 +129,7 @@ public class LongNdField extends PrimitiveNdField {
 		case BOHR_Types.UINT32 : return new UInt32Parser();
 		case BOHR_Types.UINT64 : return new UInt64Parser();
 
-		case BOHR_Types.INT8 : return new IntParser();
+		case BOHR_Types.INT8 : return new Int8Parser();
 		case BOHR_Types.INT16 : return new Int16Parser();
 		case BOHR_Types.INT32 : return new Int32Parser();
 		case BOHR_Types.INT64 : return new Int64Parser();
@@ -169,17 +169,17 @@ public class LongNdField extends PrimitiveNdField {
 	}
 	private class UInt32Parser extends BaseParser {
 		public @Override long deserialize(ByteInflow inflow) throws IOException {
-			return (long) inflow.getUInt8();
+			return Integer.toUnsignedLong(inflow.getUInt32());
 		}
 	}
 
 	private class UInt64Parser extends BaseParser {
 		public @Override long deserialize(ByteInflow inflow) throws IOException {
-			return (long) inflow.getUInt16();
+			return inflow.getUInt64();
 		}
 	}
 
-	private class IntParser extends BaseParser {
+	private class Int8Parser extends BaseParser {
 		public @Override long deserialize(ByteInflow inflow) throws IOException {
 			return (long) inflow.getInt8();
 		}
@@ -192,13 +192,13 @@ public class LongNdField extends PrimitiveNdField {
 	}
 	private class Int32Parser extends BaseParser {
 		public @Override long deserialize(ByteInflow inflow) throws IOException {
-			return (long) inflow.getInt8();
+			return (long) inflow.getInt32();
 		}
 	}
 
 	private class Int64Parser extends BaseParser {
 		public @Override long deserialize(ByteInflow inflow) throws IOException {
-			return (long) inflow.getInt16();
+			return inflow.getInt64();
 		}
 	}
 
@@ -271,7 +271,7 @@ public class LongNdField extends PrimitiveNdField {
 			outflow.putUInt8(BOHR_Types.UINT32);
 		}
 		public @Override void publishValue(ByteOutflow outflow, long value) throws IOException {
-			outflow.putUInt32((int) value);
+			outflow.putUInt32(value);
 		}
 	}
 
@@ -281,7 +281,7 @@ public class LongNdField extends PrimitiveNdField {
 			outflow.putUInt8(BOHR_Types.UINT64);
 		}
 		public @Override void publishValue(ByteOutflow outflow, long value) throws IOException {
-			outflow.putUInt64((int) value);
+			outflow.putUInt64(value);
 		}
 	}
 
@@ -321,7 +321,7 @@ public class LongNdField extends PrimitiveNdField {
 			outflow.putUInt8(BOHR_Types.INT64);
 		}
 		public @Override void publishValue(ByteOutflow outflow, long value) throws IOException {
-			outflow.putInt64((int) value);
+			outflow.putInt64(value);
 		}
 	}
 

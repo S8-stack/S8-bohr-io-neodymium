@@ -161,7 +161,7 @@ public class IntegerNdField extends PrimitiveNdField {
 
 	private class UInt32Parser extends BaseParser {
 		public @Override int deserialize(ByteInflow inflow) throws IOException {
-			return inflow.getUInt8();
+			return inflow.getUInt32();
 		}
 	}
 
