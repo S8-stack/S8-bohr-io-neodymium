@@ -240,7 +240,7 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 		for(Field field : baseType.getFields()){
 			if(field.isAnnotationPresent(S8Serial.class)) {
 				int modifiers = field.getModifiers();
-				if(Modifier.isStatic(modifiers) && field.getType().equals(S8SerialPrototype.class)) {
+				if(Modifier.isStatic(modifiers) && S8SerialPrototype.class.isAssignableFrom(field.getType())) {
 					return true;
 				}
 			}
@@ -267,7 +267,7 @@ public class NdSerialTypeBuilder<T extends S8Serializable> extends NdTypeBuilder
 				}
 				 */
 
-				if(!field.getType().equals(S8SerialPrototype.class)) {
+				if(!S8SerialPrototype.class.isAssignableFrom(field.getType())) {
 					throw new S8IOException("S8Serial prototype MUST be of type S8Serializable.SerialPrototype");
 				}
 				try {
